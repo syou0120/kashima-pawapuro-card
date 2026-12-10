@@ -19,30 +19,35 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px;
+      padding: 12px 16px;
       background: #0f1218;
       color: #fff;
       font-family: 'M PLUS 1p', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .controls {
+      width: 100%;
       max-width: 1280px;
-      margin: 0 auto 20px;
+      margin: 0 auto 12px;
       background: #1c2230;
-      padding: 16px;
-      border-radius: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       border: 1px solid #2e374d;
     }
 
     .controls label {
-      font-size: 12px;
+      font-size: 11px;
       color: #aab4c8;
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .control-group {
@@ -54,21 +59,21 @@
       background: #0f1218;
       color: #fff;
       border: 1px solid #3c4763;
-      padding: 8px 12px;
+      padding: 6px 10px;
       border-radius: 6px;
-      font-size: 14px;
+      font-size: 13px;
     }
 
-    input[type="text"] { width: 320px; }
+    input[type="text"] { width: 280px; }
 
     button {
       background: var(--antlers-red);
       color: #fff;
       border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
+      padding: 8px 14px;
+      border-radius: 7px;
       font-weight: 900;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       transition: 0.15s;
       margin-top: auto;
@@ -78,18 +83,25 @@
     button.secondary { background: #2d374e; }
     button.download { background: #d99b16; color: #111; }
 
+    /* プレビュー枠（JSで自動縮小） */
     .preview-wrapper {
       width: 100%;
-      overflow-x: auto;
       display: flex;
       justify-content: center;
+      align-items: flex-start;
+      overflow: hidden;
+    }
+
+    .scale-container {
+      width: 1280px;
+      height: 720px;
+      transform-origin: top center;
     }
 
     /* 16:9 固定キャンバス (1280 x 720) */
     #card-canvas {
       width: 1280px;
       height: 720px;
-      flex-shrink: 0;
       position: relative;
       background: linear-gradient(135deg, #1b070c 0%, #5c0d1e 45%, #111622 100%);
       border: 6px solid var(--gold-accent);
@@ -103,7 +115,6 @@
       box-shadow: 0 20px 50px rgba(0,0,0,0.6);
     }
 
-    /* 背景装飾 */
     #card-canvas::before {
       content: "";
       position: absolute;
@@ -371,10 +382,10 @@
 </head>
 <body>
 
-  <div class="controls">
+  <div class="controls" id="controls-bar">
     <div class="control-group">
       <label>GAS ウェブアプリURL（空欄ならサンプル動作）</label>
-      <input type="text" id="gasUrl" placeholder="https://script.google.com/macros/s/AKfycbwWR4Cf457m6aXnLCopC_UIpLrYkbAe9-q8RVLxbqzp9p-RPlosM4OpiCNCP6teFd2x/exec" />
+      <input type="text" id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
     </div>
     <button class="secondary" onclick="loadPlayers()">データ読込</button>
 
@@ -391,45 +402,46 @@
     <button class="download" onclick="downloadCardImage()">PNG画像を作成・保存</button>
   </div>
 
-  <div class="preview-wrapper">
-    <div id="card-canvas">
-      <!-- ヘッダー -->
-      <div class="card-header">
-        <div class="player-title">
-          <div class="uniform-num" id="view-number">40</div>
-          <div class="player-name" id="view-name">鈴木 優磨</div>
+  <div class="preview-wrapper" id="preview-wrapper">
+    <div class="scale-container" id="scale-container">
+      <div id="card-canvas">
+        <!-- ヘッダー -->
+        <div class="card-header">
+          <div class="player-title">
+            <div class="uniform-num" id="view-number">40</div>
+            <div class="player-name" id="view-name">鈴木 優磨</div>
+          </div>
+          <div class="player-meta">
+            <div class="pos-badge" id="view-pos">FW</div>
+            <div class="sub-badge" id="view-subpos">サブ: ST / OMF</div>
+            <div class="sub-badge" id="view-age">30歳</div>
+          </div>
         </div>
-        <div class="player-meta">
-          <div class="pos-badge" id="view-pos">FW</div>
-          <div class="sub-badge" id="view-subpos">サブ: ST / OMF</div>
-          <div class="sub-badge" id="view-age">30歳</div>
+
+        <!-- 左カラム -->
+        <div class="left-col">
+          <div class="photo-box" id="photo-box">
+            <div class="photo-placeholder">選手画像未設定<br>（上のボタンから選択可）</div>
+          </div>
+          <div class="stats-panel" id="stats-panel"></div>
         </div>
-      </div>
 
-      <!-- 左カラム -->
-      <div class="left-col">
-        <div class="photo-box" id="photo-box">
-          <div class="photo-placeholder">選手画像未設定<br>（上のボタンから選択可）</div>
+        <!-- 右カラム -->
+        <div class="right-col">
+          <div class="section-title">SPECIAL ABILITIES / 特殊能力</div>
+          <div class="specials-grid" id="specials-grid"></div>
         </div>
-        <div class="stats-panel" id="stats-panel"></div>
-      </div>
 
-      <!-- 右カラム -->
-      <div class="right-col">
-        <div class="section-title">SPECIAL ABILITIES / 特殊能力</div>
-        <div class="specials-grid" id="specials-grid"></div>
-      </div>
-
-      <!-- フッター -->
-      <div class="card-footer">
-        <div class="comment-tag">SCOUT NOTE</div>
-        <div class="comment-text" id="view-comment">前線での圧倒的なポストプレーと勝負強さで攻撃を牽引する絶対的エース。</div>
+        <!-- フッター -->
+        <div class="card-footer">
+          <div class="comment-tag">SCOUT NOTE</div>
+          <div class="comment-text" id="view-comment">前線での圧倒的なポストプレーと勝負強さで攻撃を牽引する絶対的エース。</div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    // サンプルデータ（GAS未接続時の動作確認用）
     const SAMPLE_PLAYERS = [
       {
         number: "40",
@@ -465,7 +477,23 @@
 
     let players = [...SAMPLE_PLAYERS];
 
-    // 数値からパワプロ風ランク(S〜G)を判定
+    // 画面サイズに合わせてプレビューを自動フィット
+    function fitPreviewScale() {
+      const wrapper = document.getElementById("preview-wrapper");
+      const container = document.getElementById("scale-container");
+      const controls = document.getElementById("controls-bar");
+
+      const availW = window.innerWidth - 32;
+      const availH = window.innerHeight - controls.offsetHeight - 36;
+
+      const scaleW = availW / 1280;
+      const scaleH = availH / 720;
+      const scale = Math.min(1, scaleW, scaleH);
+
+      container.style.transform = `scale(${scale})`;
+      wrapper.style.height = `${720 * scale}px`;
+    }
+
     function getRank(val) {
       const n = Number(val) || 0;
       if (n >= 90) return "S";
@@ -478,7 +506,6 @@
       return "G";
     }
 
-    // GASまたはサンプルからデータ取得
     async function loadPlayers() {
       const url = document.getElementById("gasUrl").value.trim();
       if (!url) {
@@ -498,7 +525,7 @@
           renderSelectedPlayer();
           alert(`${players.length}件の選手データを読み込みました！`);
         } else {
-          alert("データが空でした。シートの1行目ヘッダーを確認してください。");
+          alert("データが空でした。シートのヘッダー行を確認してください。");
         }
       } catch (err) {
         console.error(err);
@@ -529,7 +556,6 @@
       document.getElementById("view-age").textContent = p.age ?? "";
       document.getElementById("view-comment").textContent = p.comment ?? "";
 
-      // 基本能力描画
       const statDefs = [
         { label: "オフェンス", key: "offense" },
         { label: "ディフェンス", key: "defense" },
@@ -556,27 +582,33 @@
         `;
       });
 
-      // 特殊能力描画
       const grid = document.getElementById("specials-grid");
       grid.innerHTML = "";
       const rawSpecs = String(p.specials || "").split(",").map(s => s.trim()).filter(Boolean);
 
+      const typeMap = {
+        gold: "gold", "金": "gold",
+        blue: "blue", "青": "blue",
+        red: "red",   "赤": "red",
+        green: "green", "緑": "green"
+      };
+
       rawSpecs.forEach(item => {
         let type = "blue";
         let label = item;
-        if (item.includes(":")) {
-          const [t, l] = item.split(":");
-          type = t.trim().toLowerCase();
+        const sep = item.includes("：") ? "：" : (item.includes(":") ? ":" : null);
+        if (sep) {
+          const [t, l] = item.split(sep);
+          type = typeMap[t.trim().toLowerCase()] || "blue";
           label = l.trim();
         }
         const chip = document.createElement("div");
-        chip.className = `spec-chip spec-${["gold","blue","red","green"].includes(type) ? type : "blue"}`;
+        chip.className = `spec-chip spec-${type}`;
         chip.textContent = label;
         grid.appendChild(chip);
       });
     }
 
-    // ローカル写真読み込み
     function handlePhotoUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -588,27 +620,36 @@
       reader.readAsDataURL(file);
     }
 
-    // PNG画像出力
+    // PNG画像出力（一瞬だけ原寸に戻して高精細キャプチャ）
     async function downloadCardImage() {
+      const container = document.getElementById("scale-container");
       const target = document.getElementById("card-canvas");
       const name = document.getElementById("view-name").textContent.replace(/\s+/g, "_");
       const num = document.getElementById("view-number").textContent;
 
-      await document.fonts.ready;
-      const canvas = await html2canvas(target, {
-        scale: 2, // 2560x1440の高精細出力
-        backgroundColor: null,
-        useCORS: true
-      });
+      const prevTransform = container.style.transform;
+      container.style.transform = "scale(1)";
 
-      const link = document.createElement("a");
-      link.download = `antlers_${num}_${name}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+      try {
+        await document.fonts.ready;
+        const canvas = await html2canvas(target, {
+          scale: 2,
+          backgroundColor: null,
+          useCORS: true
+        });
+
+        const link = document.createElement("a");
+        link.download = `antlers_${num}_${name}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      } finally {
+        container.style.transform = prevTransform;
+      }
     }
 
-    // 初期化
+    window.addEventListener("resize", fitPreviewScale);
     window.addEventListener("DOMContentLoaded", () => {
+      fitPreviewScale();
       const savedUrl = localStorage.getItem("antlers_pawapuro_gas_url");
       if (savedUrl) {
         document.getElementById("gasUrl").value = savedUrl;
