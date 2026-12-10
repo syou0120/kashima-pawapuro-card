@@ -477,14 +477,15 @@
 
     let players = [...SAMPLE_PLAYERS];
 
-    // 画面サイズに合わせてプレビューを自動フィット
+    // 画面サイズ（特に縦幅）に合わせてプレビューを確実に収める
     function fitPreviewScale() {
       const wrapper = document.getElementById("preview-wrapper");
       const container = document.getElementById("scale-container");
       const controls = document.getElementById("controls-bar");
 
       const availW = window.innerWidth - 32;
-      const availH = window.innerHeight - controls.offsetHeight - 36;
+      const controlsH = controls ? controls.offsetHeight : 60;
+      const availH = Math.max(200, window.innerHeight - controlsH - 48);
 
       const scaleW = availW / 1280;
       const scaleH = availH / 720;
@@ -607,6 +608,8 @@
         chip.textContent = label;
         grid.appendChild(chip);
       });
+
+      fitPreviewScale();
     }
 
     function handlePhotoUpload(e) {
