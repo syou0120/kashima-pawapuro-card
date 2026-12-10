@@ -114,7 +114,7 @@
     button.delete { background: #b91c1c; color: #fff; }
     button.download { background: #d99b16; color: #111; font-size: 13px; }
 
-    /* 選手追加・編集フォームパネル */
+    /* 選手 追加・編集フォームパネル */
     .editor-panel {
       width: 100%;
       max-width: 1280px;
@@ -185,11 +185,11 @@
       background: linear-gradient(135deg, #1b070c 0%, #5c0d1e 48%, #111622 100%);
       border: 6px solid var(--gold-accent);
       border-radius: 18px;
-      padding: 24px 32px;
+      padding: 20px 28px;
       display: grid;
-      grid-template-columns: 400px 1fr;
-      grid-template-rows: 96px 1fr 68px;
-      gap: 16px;
+      grid-template-columns: 370px 1fr;
+      grid-template-rows: 88px 1fr 62px;
+      gap: 14px;
       overflow: hidden;
       box-shadow: 0 20px 50px rgba(0,0,0,0.6);
     }
@@ -209,24 +209,24 @@
       background: linear-gradient(90deg, rgba(158,27,50,0.96), rgba(20,25,38,0.92));
       border: 2px solid var(--gold-accent);
       border-radius: 12px;
-      padding: 8px 20px;
+      padding: 6px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       z-index: 1;
     }
 
     .player-title {
       display: flex;
       align-items: baseline;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
     }
 
     .uniform-num {
       font-family: 'Oswald', sans-serif;
-      font-size: 54px;
+      font-size: 48px;
       line-height: 1;
       color: var(--gold-accent);
       text-shadow: 3px 3px 0 #000;
@@ -234,7 +234,7 @@
     }
 
     .player-name {
-      font-size: 42px;
+      font-size: 38px;
       font-weight: 900;
       letter-spacing: 0.04em;
       text-shadow: 3px 3px 0 #000;
@@ -246,7 +246,7 @@
     .player-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: flex-end;
       flex-shrink: 0;
@@ -254,9 +254,9 @@
 
     /* ポジション別カラー */
     .pos-badge {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
-      padding: 4px 14px;
+      padding: 3px 12px;
       border-radius: 8px;
       border: 2px solid #fff;
       box-shadow: 0 4px 10px rgba(0,0,0,0.4);
@@ -281,9 +281,9 @@
     }
 
     .sub-badge {
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 8px;
       background: rgba(0,0,0,0.55);
       border: 1px solid #8895b3;
@@ -291,9 +291,9 @@
     }
 
     .type2-badge {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 8px;
       background: #ffd966;
       color: #1a1200;
@@ -305,7 +305,7 @@
     .left-col {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       z-index: 1;
       min-height: 0;
     }
@@ -341,11 +341,11 @@
       background: rgba(15, 20, 32, 0.94);
       border: 2px solid var(--gold-accent);
       border-radius: 12px;
-      padding: 10px 16px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
@@ -359,25 +359,25 @@
     .ovr-score-box {
       display: flex;
       align-items: baseline;
-      gap: 8px;
+      gap: 7px;
     }
 
     .ovr-rank {
       font-family: 'Oswald', sans-serif;
-      font-size: 30px;
+      font-size: 28px;
       line-height: 1;
       text-shadow: 2px 2px 0 #000;
     }
 
     .ovr-val {
       font-family: 'Oswald', sans-serif;
-      font-size: 32px;
+      font-size: 30px;
       line-height: 1;
       color: #fff;
     }
 
     .ovr-style {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
       color: #e2e8f0;
       text-align: right;
@@ -388,7 +388,7 @@
     .right-col {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       z-index: 1;
       min-height: 0;
     }
@@ -397,22 +397,22 @@
       background: rgba(15, 20, 32, 0.92);
       border: 2px solid #4c5875;
       border-radius: 12px;
-      padding: 12px 18px;
+      padding: 10px 14px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px 24px;
+      gap: 6px 18px;
       flex-shrink: 0;
     }
 
     .stat-row {
       display: grid;
-      grid-template-columns: 108px 34px 42px 1fr;
+      grid-template-columns: 96px 28px 36px 1fr;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .stat-label {
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 900;
       color: #dbe3f5;
       white-space: nowrap;
@@ -420,7 +420,7 @@
 
     .stat-rank {
       font-family: 'Oswald', sans-serif;
-      font-size: 24px;
+      font-size: 20px;
       text-align: center;
       line-height: 1;
       text-shadow: 2px 2px 0 #000;
@@ -428,13 +428,13 @@
 
     .stat-val {
       font-family: 'Oswald', sans-serif;
-      font-size: 21px;
+      font-size: 18px;
       text-align: right;
       color: #fff;
     }
 
     .stat-bar-bg {
-      height: 12px;
+      height: 10px;
       background: #252e42;
       border-radius: 6px;
       overflow: hidden;
@@ -470,19 +470,19 @@
       background: rgba(15, 20, 32, 0.92);
       border: 2px solid #4c5875;
       border-radius: 12px;
-      padding: 12px 18px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
     .section-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
       color: var(--gold-accent);
       border-bottom: 1px solid #343f59;
-      padding-bottom: 5px;
-      margin-bottom: 8px;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
       letter-spacing: 0.06em;
       display: flex;
       justify-content: space-between;
@@ -491,7 +491,7 @@
     }
 
     .section-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: #94a3b8;
       font-weight: 700;
     }
@@ -501,14 +501,14 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 8px 10px;
+      gap: 6px 8px;
       align-content: stretch;
     }
 
     .spec-chip {
-      padding: 6px 10px;
+      padding: 4px 8px;
       border-radius: 7px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -544,6 +544,7 @@
       color: #fff;
     }
 
+    /* 出身地・所属歴・契約区分・昨年成績カード（4:5 / 9:16 で展開） */
     .profile-card {
       display: none;
       background: rgba(15, 20, 32, 0.92);
@@ -556,7 +557,7 @@
     .profile-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px 16px;
+      gap: 10px 14px;
     }
 
     .profile-item {
@@ -574,7 +575,7 @@
     }
 
     .profile-v {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       color: #f8fafc;
     }
@@ -585,11 +586,11 @@
       background: rgba(10, 14, 22, 0.92);
       border: 2px solid #4c5875;
       border-radius: 12px;
-      padding: 8px 18px;
+      padding: 6px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       z-index: 1;
       flex-shrink: 0;
     }
@@ -606,14 +607,14 @@
       background: var(--antlers-red);
       color: #fff;
       font-weight: 900;
-      font-size: 13px;
-      padding: 4px 11px;
+      font-size: 12px;
+      padding: 4px 10px;
       border-radius: 6px;
       flex-shrink: 0;
     }
 
     .comment-text {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: #f0f4ff;
       white-space: nowrap;
@@ -625,15 +626,15 @@
       background: rgba(243, 198, 79, 0.14);
       border: 1px solid var(--gold-accent);
       color: #ffe89e;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 8px;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* 明るいポップパワプロテーマ（添付イメージ風の水色＆白基調） */
+    /* 明るいポップパワプロテーマ */
     #card-canvas.theme-pop {
       background: linear-gradient(160deg, #e0f4ff 0%, #f5fbff 52%, #d4eeff 100%);
       border: 6px solid #38bdf8;
@@ -681,17 +682,9 @@
       border: 2.5px solid #38bdf8;
     }
 
-    #card-canvas.theme-pop .ovr-label {
-      color: #0284c7;
-    }
-
-    #card-canvas.theme-pop .ovr-val {
-      color: #0f172a;
-    }
-
-    #card-canvas.theme-pop .ovr-style {
-      color: #1e293b;
-    }
+    #card-canvas.theme-pop .ovr-label { color: #0284c7; }
+    #card-canvas.theme-pop .ovr-val { color: #0f172a; }
+    #card-canvas.theme-pop .ovr-style { color: #1e293b; }
 
     #card-canvas.theme-pop .stats-panel,
     #card-canvas.theme-pop .specials-panel,
@@ -700,17 +693,9 @@
       border: 2.5px solid #7dd3fc;
     }
 
-    #card-canvas.theme-pop .stat-label {
-      color: #0f172a;
-    }
-
-    #card-canvas.theme-pop .stat-rank {
-      text-shadow: none;
-    }
-
-    #card-canvas.theme-pop .stat-val {
-      color: #0f172a;
-    }
+    #card-canvas.theme-pop .stat-label { color: #0f172a; }
+    #card-canvas.theme-pop .stat-rank { text-shadow: none; }
+    #card-canvas.theme-pop .stat-val { color: #0f172a; }
 
     #card-canvas.theme-pop .stat-bar-bg {
       background: #e2e8f0;
@@ -722,9 +707,7 @@
       border-bottom: 2px solid #bae6fd;
     }
 
-    #card-canvas.theme-pop .section-sub {
-      color: #475569;
-    }
+    #card-canvas.theme-pop .section-sub { color: #475569; }
 
     #card-canvas.theme-pop .spec-chip {
       border: 2px solid #ffffff;
@@ -758,27 +741,16 @@
       border: 1px solid #bae6fd;
     }
 
-    #card-canvas.theme-pop .profile-k {
-      color: #0284c7;
-    }
-
-    #card-canvas.theme-pop .profile-v {
-      color: #0f172a;
-    }
+    #card-canvas.theme-pop .profile-k { color: #0284c7; }
+    #card-canvas.theme-pop .profile-v { color: #0f172a; }
 
     #card-canvas.theme-pop .card-footer {
       background: #ffffff;
       border: 2.5px solid #60a5fa;
     }
 
-    #card-canvas.theme-pop .comment-tag {
-      background: #0284c7;
-      color: #fff;
-    }
-
-    #card-canvas.theme-pop .comment-text {
-      color: #0f172a;
-    }
+    #card-canvas.theme-pop .comment-tag { background: #0284c7; color: #fff; }
+    #card-canvas.theme-pop .comment-text { color: #0f172a; }
 
     #card-canvas.theme-pop .last-stats-pill {
       background: #e0f2fe;
@@ -788,32 +760,32 @@
 
     /* 4:5 インスタ投稿レイアウト */
     #card-canvas.ratio-4x5 {
-      grid-template-columns: 390px 1fr;
-      grid-template-rows: 96px 1fr auto 74px;
-      padding: 26px;
-      gap: 14px;
+      grid-template-columns: 380px 1fr;
+      grid-template-rows: 92px 1fr auto 70px;
+      padding: 24px;
+      gap: 12px;
     }
 
-    #card-canvas.ratio-4x5 .left-col { gap: 14px; }
-    #card-canvas.ratio-4x5 .photo-box { flex: 1; min-height: 360px; }
-    #card-canvas.ratio-4x5 .right-col { gap: 14px; }
-    #card-canvas.ratio-4x5 .stats-panel { padding: 16px 20px; gap: 14px 20px; }
-    #card-canvas.ratio-4x5 .specials-panel { min-height: 250px; }
+    #card-canvas.ratio-4x5 .left-col { gap: 12px; }
+    #card-canvas.ratio-4x5 .photo-box { flex: 1; min-height: 330px; }
+    #card-canvas.ratio-4x5 .right-col { gap: 12px; }
+    #card-canvas.ratio-4x5 .stats-panel { padding: 12px 16px; gap: 8px 16px; }
+    #card-canvas.ratio-4x5 .specials-panel { min-height: 220px; }
     #card-canvas.ratio-4x5 .profile-card { display: block; grid-column: 1 / -1; }
-    #card-canvas.ratio-4x5 .profile-grid { grid-template-columns: repeat(4, 1fr); }
+    #card-canvas.ratio-4x5 .profile-grid { grid-template-columns: repeat(3, 1fr); }
 
     /* 9:16 インスタストーリーレイアウト */
     #card-canvas.ratio-9x16 {
       grid-template-columns: 1fr;
-      grid-template-rows: 104px 430px auto 390px auto 84px;
-      padding: 28px;
-      gap: 14px;
+      grid-template-rows: 100px 390px auto 350px auto 82px;
+      padding: 26px;
+      gap: 12px;
     }
 
     #card-canvas.ratio-9x16 .left-col {
       display: grid;
       grid-template-columns: 1fr 290px;
-      gap: 14px;
+      gap: 12px;
       align-items: stretch;
     }
 
@@ -822,21 +794,21 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 18px;
+      padding: 16px;
     }
-    #card-canvas.ratio-9x16 .ovr-val { font-size: 42px; }
-    #card-canvas.ratio-9x16 .ovr-rank { font-size: 38px; }
-    #card-canvas.ratio-9x16 .ovr-style { text-align: left; font-size: 16px; line-height: 1.5; }
+    #card-canvas.ratio-9x16 .ovr-val { font-size: 40px; }
+    #card-canvas.ratio-9x16 .ovr-rank { font-size: 36px; }
+    #card-canvas.ratio-9x16 .ovr-style { text-align: left; font-size: 15px; line-height: 1.45; }
     #card-canvas.ratio-9x16 .right-col { display: contents; }
-    #card-canvas.ratio-9x16 .stats-panel { padding: 18px 20px; gap: 14px 20px; }
-    #card-canvas.ratio-9x16 .stat-label { font-size: 17px; }
+    #card-canvas.ratio-9x16 .stats-panel { padding: 14px 18px; gap: 8px 18px; }
+    #card-canvas.ratio-9x16 .stat-label { font-size: 15px; }
     #card-canvas.ratio-9x16 .stat-rank,
-    #card-canvas.ratio-9x16 .stat-val { font-size: 24px; }
-    #card-canvas.ratio-9x16 .specials-panel { padding: 16px 20px; }
-    #card-canvas.ratio-9x16 .spec-chip { font-size: 16px; padding: 8px 10px; }
+    #card-canvas.ratio-9x16 .stat-val { font-size: 21px; }
+    #card-canvas.ratio-9x16 .specials-panel { padding: 14px 18px; }
+    #card-canvas.ratio-9x16 .spec-chip { font-size: 15px; padding: 6px 10px; }
     #card-canvas.ratio-9x16 .profile-card { display: block; }
-    #card-canvas.ratio-9x16 .profile-grid { grid-template-columns: repeat(4, 1fr); }
-    #card-canvas.ratio-9x16 .comment-text { white-space: normal; font-size: 15px; line-height: 1.35; }
+    #card-canvas.ratio-9x16 .profile-grid { grid-template-columns: repeat(3, 1fr); }
+    #card-canvas.ratio-9x16 .comment-text { white-space: normal; font-size: 14px; line-height: 1.35; }
   </style>
 </head>
 <body>
@@ -953,6 +925,14 @@
           </select>
         </div>
         <div>
+          <label>契約区分</label>
+          <input type="text" id="f-contractType" placeholder="プロA契約 / 2種" />
+        </div>
+        <div>
+          <label>出身地</label>
+          <input type="text" id="f-birthplace" placeholder="青森県三沢市" />
+        </div>
+        <div>
           <label>身長</label>
           <input type="text" id="f-height" placeholder="180cm" />
         </div>
@@ -993,9 +973,29 @@
           <label>スタミナ</label>
           <input type="number" id="f-stamina" min="0" max="100" />
         </div>
+        <div>
+          <label>シュート</label>
+          <input type="number" id="f-shoot" min="0" max="100" />
+        </div>
+        <div>
+          <label>パス</label>
+          <input type="number" id="f-pass" min="0" max="100" />
+        </div>
+        <div>
+          <label>メンタル</label>
+          <input type="number" id="f-mental" min="0" max="100" />
+        </div>
+        <div>
+          <label>フィジカル</label>
+          <input type="number" id="f-physical" min="0" max="100" />
+        </div>
+        <div class="wide">
+          <label>所属歴</label>
+          <input type="text" id="f-career" placeholder="青森山田高 → 鹿島 → ヘタフェ" />
+        </div>
         <div class="wide">
           <label>昨年成績</label>
-          <input type="text" id="f-lastStats" placeholder="例: 30試合 9G 5A" />
+          <input type="text" id="f-lastStats" placeholder="例: 26試合 3G 6A" />
         </div>
         <div class="wide">
           <label>特殊能力（カンマ区切り・最大9個 / 例: gold:決定力,blue:闘争心,red:気性難）</label>
@@ -1036,11 +1036,11 @@
                 <span class="ovr-val" id="view-ovr-val">76</span>
               </div>
             </div>
-            <div class="ovr-style" id="view-style">技巧派<br>MF / 攻撃型</div>
+            <div class="ovr-style" id="view-style">技巧派<br>MF / チャンスメーカー</div>
           </div>
         </div>
 
-        <!-- 右カラム：6ステータス + コンパクト特殊能力（最大9枠） -->
+        <!-- 右カラム：10ステータス + コンパクト特殊能力（最大9枠） -->
         <div class="right-col">
           <div class="stats-panel" id="stats-panel"></div>
           <div class="specials-panel">
@@ -1060,20 +1060,20 @@
           </div>
           <div class="profile-grid">
             <div class="profile-item">
-              <div class="profile-k">登録区分</div>
-              <div class="profile-v" id="prof-reg">トップ</div>
+              <div class="profile-k">出身地</div>
+              <div class="profile-v" id="prof-birthplace">-</div>
             </div>
             <div class="profile-item">
-              <div class="profile-k">体格（身長 / 体重）</div>
-              <div class="profile-v" id="prof-body">175cm / 68kg</div>
-            </div>
-            <div class="profile-item">
-              <div class="profile-k">利き足</div>
-              <div class="profile-v" id="prof-foot">-</div>
+              <div class="profile-k">契約区分</div>
+              <div class="profile-v" id="prof-contract">-</div>
             </div>
             <div class="profile-item">
               <div class="profile-k">昨年成績</div>
               <div class="profile-v" id="prof-last">-</div>
+            </div>
+            <div class="profile-item" style="grid-column: 1 / -1;">
+              <div class="profile-k">所属歴</div>
+              <div class="profile-v" id="prof-career">-</div>
             </div>
           </div>
         </div>
@@ -1091,7 +1091,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY_PLAYERS = "antlers_pawapuro_players_v1";
+    const STORAGE_KEY_PLAYERS = "antlers_pawapuro_players_v2";
     const STORAGE_KEY_GAS_URL = "antlers_pawapuro_gas_url";
 
     const SIZE_CONFIG = {
@@ -1103,24 +1103,33 @@
     const SAMPLE_PLAYERS = [
       {
         number: "10", name: "柴崎 岳", pos: "MF", subPos: "CMF / OMF", age: "34歳", regType: "トップ",
+        contractType: "プロA契約", birthplace: "青森県野辺地町",
+        career: "青森山田高 → 鹿島 → テネリフェ → ヘタフェ → デポルティボ → レガネス → 鹿島",
         height: "175cm", weight: "68kg", foot: "",
         offense: 78, defense: 72, technique: 91, speed: 68, power: 70, stamina: 77,
+        shoot: 76, pass: 92, mental: 89, physical: 71,
         lastStats: "26試合 3G 6A",
         specials: "gold:ゲームメーカー,blue:キラーパス,blue:戦術眼,blue:FK名人",
         comment: "圧倒的な視野とキック精度で試合のリズムを操る司令塔。大一番での勝負強さも健在。"
       },
       {
         number: "1", name: "早川 友基", pos: "GK", subPos: "-", age: "27歳", regType: "トップ",
+        contractType: "プロA契約", birthplace: "神奈川県横浜市",
+        career: "横浜FMジュニアユース → 桐蔭学園高 → 明治大 → 鹿島",
         height: "187cm", weight: "81kg", foot: "右",
         offense: 42, defense: 87, technique: 74, speed: 72, power: 80, stamina: 84,
+        shoot: 35, pass: 76, mental: 86, physical: 85,
         lastStats: "38試合 36失点",
         specials: "gold:守護神,blue:1対1キーパー,blue:ハイボール処理,blue:低弾道パント",
         comment: "至近距離のシュートストップと安定したビルドアップで最終ラインを支える守護神。"
       },
       {
         number: "30", name: "吉田 湊海", pos: "FW", subPos: "ST / WG", age: "18歳", regType: "2種",
+        contractType: "2種登録", birthplace: "茨城県鹿嶋市",
+        career: "鹿島アントラーズつくばジュニア → 鹿島ユース",
         height: "172cm", weight: "72kg", foot: "右",
         offense: 74, defense: 48, technique: 76, speed: 82, power: 72, stamina: 74,
+        shoot: 75, pass: 68, mental: 73, physical: 70,
         lastStats: "2種登録 / U-18主力",
         specials: "blue:スピードスター,blue:裏抜け,green:2種登録",
         comment: "抜群のスピードと飛び出しで前線にフレッシュな勢いをもたらす2種登録FW。"
@@ -1130,7 +1139,7 @@
     let allPlayers = loadSavedPlayers();
     let filteredPlayers = [...allPlayers];
     let customPhotoDataUrl = "";
-    let editingIndexInAll = null; // null なら新規作成モード
+    let editingIndexInAll = null;
 
     function loadSavedPlayers() {
       try {
@@ -1198,24 +1207,42 @@
       return "G";
     }
 
-    function calcOverall(p) {
-      const keys = ["offense", "defense", "technique", "speed", "power", "stamina"];
-      const nums = keys.map(k => Math.max(0, Math.min(100, Number(p[k]) || 0)));
-      const avg = Math.round(nums.reduce((a, b) => a + b, 0) / nums.length);
+    function numOrDefault(val, fallback = 70) {
+      if (val === undefined || val === null || val === "") return fallback;
+      const n = Number(val);
+      return Number.isNaN(n) ? fallback : Math.max(0, Math.min(100, n));
+    }
 
-      const topPairs = [
-        { label: "攻撃型", val: nums[0] },
-        { label: "守備型", val: nums[1] },
-        { label: "技巧派", val: nums[2] },
-        { label: "スピード型", val: nums[3] },
-        { label: "パワー型", val: nums[4] }
+    function calcOverall(p) {
+      const scores = [
+        numOrDefault(p.offense, 70),
+        numOrDefault(p.defense, 70),
+        numOrDefault(p.technique, 70),
+        numOrDefault(p.speed, 70),
+        numOrDefault(p.power, 70),
+        numOrDefault(p.stamina, 70),
+        numOrDefault(p.shoot, p.offense ?? 70),
+        numOrDefault(p.pass, p.technique ?? 70),
+        numOrDefault(p.mental, 70),
+        numOrDefault(p.physical, p.power ?? 70)
+      ];
+      const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+
+      const styleCandidates = [
+        { label: "ストライカー", val: scores[6] },
+        { label: "チャンスメーカー", val: scores[7] },
+        { label: "勝負師", val: scores[8] },
+        { label: "フィジカルモンスター", val: scores[9] },
+        { label: "技巧派", val: scores[2] },
+        { label: "スピード型", val: scores[3] },
+        { label: "守備職人", val: scores[1] }
       ].sort((a, b) => b.val - a.val);
 
       return {
         avg,
         rank: getRank(avg),
-        styleLine1: topPairs[0].label,
-        styleLine2: `${String(p.pos || "FW").toUpperCase()} / ${topPairs[1].label}`
+        styleLine1: styleCandidates[0].label,
+        styleLine2: `${String(p.pos || "FW").toUpperCase()} / ${styleCandidates[1].label}`
       };
     }
 
@@ -1233,7 +1260,7 @@
     }
 
     function isType2(player) {
-      const raw = String(player.regType || player.type2 || player.category || "").trim();
+      const raw = `${player.regType || ""} ${player.contractType || ""} ${player.type2 || ""} ${player.category || ""}`.trim();
       return raw.includes("2種") || raw.includes("第2種") || raw.toLowerCase() === "type2";
     }
 
@@ -1339,6 +1366,9 @@
         return;
       }
       editingIndexInAll = allPlayers.indexOf(p);
+      const editorEl = document.getElementById("editor-panel");
+      editorEl.dataset.origName = p.name || "";
+      editorEl.dataset.rowIndex = p._rowIndex || "";
       document.getElementById("editor-mode-label").textContent = `編集中：#${p.number || ""} ${p.name || ""}`;
 
       document.getElementById("f-number").value = p.number ?? "";
@@ -1347,15 +1377,22 @@
       document.getElementById("f-subPos").value = p.subPos ?? "";
       document.getElementById("f-age").value = p.age ?? "";
       document.getElementById("f-regType").value = isType2(p) ? "2種" : (p.regType || "トップ");
+      document.getElementById("f-contractType").value = p.contractType ?? (isType2(p) ? "2種登録" : "プロA契約");
+      document.getElementById("f-birthplace").value = p.birthplace ?? "";
+      document.getElementById("f-career").value = p.career ?? "";
       document.getElementById("f-height").value = p.height ?? "";
       document.getElementById("f-weight").value = p.weight ?? "";
       document.getElementById("f-foot").value = normalizeFoot(p.foot);
-      document.getElementById("f-offense").value = p.offense ?? 70;
-      document.getElementById("f-defense").value = p.defense ?? 70;
-      document.getElementById("f-technique").value = p.technique ?? 70;
-      document.getElementById("f-speed").value = p.speed ?? 70;
-      document.getElementById("f-power").value = p.power ?? 70;
-      document.getElementById("f-stamina").value = p.stamina ?? 70;
+      document.getElementById("f-offense").value = numOrDefault(p.offense, 70);
+      document.getElementById("f-defense").value = numOrDefault(p.defense, 70);
+      document.getElementById("f-technique").value = numOrDefault(p.technique, 70);
+      document.getElementById("f-speed").value = numOrDefault(p.speed, 70);
+      document.getElementById("f-power").value = numOrDefault(p.power, 70);
+      document.getElementById("f-stamina").value = numOrDefault(p.stamina, 70);
+      document.getElementById("f-shoot").value = numOrDefault(p.shoot, p.offense ?? 70);
+      document.getElementById("f-pass").value = numOrDefault(p.pass, p.technique ?? 70);
+      document.getElementById("f-mental").value = numOrDefault(p.mental, 70);
+      document.getElementById("f-physical").value = numOrDefault(p.physical, p.power ?? 70);
       document.getElementById("f-lastStats").value = p.lastStats ?? "";
       document.getElementById("f-specials").value = p.specials ?? "";
       document.getElementById("f-comment").value = p.comment ?? "";
@@ -1363,6 +1400,9 @@
 
     function startCreatePlayer() {
       editingIndexInAll = null;
+      const editorEl = document.getElementById("editor-panel");
+      editorEl.dataset.origName = "";
+      editorEl.dataset.rowIndex = "";
       document.getElementById("editor-mode-label").textContent = "新規選手の作成";
 
       document.getElementById("f-number").value = "";
@@ -1371,6 +1411,9 @@
       document.getElementById("f-subPos").value = "";
       document.getElementById("f-age").value = "";
       document.getElementById("f-regType").value = "トップ";
+      document.getElementById("f-contractType").value = "プロA契約";
+      document.getElementById("f-birthplace").value = "";
+      document.getElementById("f-career").value = "";
       document.getElementById("f-height").value = "";
       document.getElementById("f-weight").value = "";
       document.getElementById("f-foot").value = "右";
@@ -1380,43 +1423,77 @@
       document.getElementById("f-speed").value = 75;
       document.getElementById("f-power").value = 75;
       document.getElementById("f-stamina").value = 75;
+      document.getElementById("f-shoot").value = 75;
+      document.getElementById("f-pass").value = 75;
+      document.getElementById("f-mental").value = 75;
+      document.getElementById("f-physical").value = 75;
       document.getElementById("f-lastStats").value = "";
       document.getElementById("f-specials").value = "";
       document.getElementById("f-comment").value = "";
 
-      document.getElementById("editor-panel").classList.add("open");
+      editorEl.classList.add("open");
       fitPreviewZoom();
     }
 
-    function saveFormPlayer() {
+    async function postToGas(action, playerPayload) {
+      const url = document.getElementById("gasUrl").value.trim();
+      if (!url) return false;
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, player: playerPayload })
+        });
+        return true;
+      } catch (err) {
+        console.error("GAS POST error:", err);
+        return false;
+      }
+    }
+
+    async function saveFormPlayer() {
       const name = document.getElementById("f-name").value.trim();
       if (!name) {
         alert("選手名を入力してください。");
         return;
       }
 
+      const editorEl = document.getElementById("editor-panel");
+      const isUpdate = editingIndexInAll !== null && editingIndexInAll >= 0 && editingIndexInAll < allPlayers.length;
+      const existing = isUpdate ? allPlayers[editingIndexInAll] : {};
+
       const playerObj = {
+        _rowIndex: existing._rowIndex || Number(editorEl.dataset.rowIndex) || "",
+        _originalName: editorEl.dataset.origName || existing.name || "",
         number: document.getElementById("f-number").value.trim(),
         name,
         pos: document.getElementById("f-pos").value,
         subPos: document.getElementById("f-subPos").value.trim(),
         age: document.getElementById("f-age").value.trim(),
         regType: document.getElementById("f-regType").value,
+        contractType: document.getElementById("f-contractType").value.trim(),
+        birthplace: document.getElementById("f-birthplace").value.trim(),
+        career: document.getElementById("f-career").value.trim(),
         height: document.getElementById("f-height").value.trim(),
         weight: document.getElementById("f-weight").value.trim(),
         foot: document.getElementById("f-foot").value,
-        offense: Number(document.getElementById("f-offense").value) || 0,
-        defense: Number(document.getElementById("f-defense").value) || 0,
-        technique: Number(document.getElementById("f-technique").value) || 0,
-        speed: Number(document.getElementById("f-speed").value) || 0,
-        power: Number(document.getElementById("f-power").value) || 0,
-        stamina: Number(document.getElementById("f-stamina").value) || 0,
+        offense: numOrDefault(document.getElementById("f-offense").value, 0),
+        defense: numOrDefault(document.getElementById("f-defense").value, 0),
+        technique: numOrDefault(document.getElementById("f-technique").value, 0),
+        speed: numOrDefault(document.getElementById("f-speed").value, 0),
+        power: numOrDefault(document.getElementById("f-power").value, 0),
+        stamina: numOrDefault(document.getElementById("f-stamina").value, 0),
+        shoot: numOrDefault(document.getElementById("f-shoot").value, 0),
+        pass: numOrDefault(document.getElementById("f-pass").value, 0),
+        mental: numOrDefault(document.getElementById("f-mental").value, 0),
+        physical: numOrDefault(document.getElementById("f-physical").value, 0),
         lastStats: document.getElementById("f-lastStats").value.trim(),
         specials: document.getElementById("f-specials").value.trim(),
         comment: document.getElementById("f-comment").value.trim()
       };
 
-      if (editingIndexInAll !== null && editingIndexInAll >= 0 && editingIndexInAll < allPlayers.length) {
+      if (isUpdate) {
         allPlayers[editingIndexInAll] = playerObj;
       } else {
         allPlayers.push(playerObj);
@@ -1424,11 +1501,16 @@
       }
 
       savePlayersToStorage();
+      const sent = await postToGas(isUpdate ? "update" : "create", playerObj);
+      editorEl.dataset.origName = playerObj.name;
       populateSelect(playerObj);
-      alert("選手データを保存しました！");
+
+      alert(sent
+        ? "保存し、スプレッドシートへ送信しました！（反映後「データ読込」で確認できます）"
+        : "ブラウザに保存しました（GAS URL未設定のためシート同期はスキップ）。");
     }
 
-    function deleteCurrentPlayer() {
+    async function deleteCurrentPlayer() {
       const idx = Number(document.getElementById("playerSelect").value || 0);
       const p = filteredPlayers[idx];
       if (!p) return;
@@ -1440,6 +1522,13 @@
         allPlayers.splice(realIdx, 1);
         savePlayersToStorage();
       }
+      await postToGas("delete", {
+        _rowIndex: p._rowIndex || "",
+        _originalName: p.name || "",
+        number: p.number || "",
+        name: p.name || ""
+      });
+
       editingIndexInAll = null;
       populateSelect();
     }
@@ -1459,8 +1548,10 @@
       const fNorm = normalizeFoot(p.foot);
       const fText = fNorm ? `${fNorm}足` : "-";
       const subText = p.subPos || "-";
-      const regText = isType2(p) ? "2種登録" : (p.regType || "トップ");
       const lastText = p.lastStats ? String(p.lastStats) : "-";
+      const birthText = p.birthplace ? String(p.birthplace) : "-";
+      const contractText = p.contractType ? String(p.contractType) : (isType2(p) ? "2種登録" : (p.regType || "トップ"));
+      const careerText = p.career ? String(p.career) : "-";
 
       document.getElementById("view-number").textContent = p.number ?? "";
       document.getElementById("view-name").textContent = p.name ?? "";
@@ -1470,10 +1561,10 @@
       document.getElementById("view-comment").textContent = p.comment ?? "";
       document.getElementById("view-last-stats").textContent = `昨年: ${lastText}`;
 
-      document.getElementById("prof-reg").textContent = regText;
-      document.getElementById("prof-body").textContent = `${hText} / ${wText}`;
-      document.getElementById("prof-foot").textContent = fText;
+      document.getElementById("prof-birthplace").textContent = birthText;
+      document.getElementById("prof-contract").textContent = contractText;
       document.getElementById("prof-last").textContent = lastText;
+      document.getElementById("prof-career").textContent = careerText;
 
       const type2Badge = document.getElementById("view-type2");
       type2Badge.style.display = isType2(p) ? "inline-block" : "none";
@@ -1486,7 +1577,7 @@
       document.getElementById("view-ovr-val").textContent = ovr.avg;
       document.getElementById("view-style").innerHTML = `${ovr.styleLine1}<br>${ovr.styleLine2}`;
 
-      // 画像描画（カスタム画像 → images/背番号.png → 未配置案内）
+      // 画像描画
       const photoBox = document.getElementById("photo-box");
       if (customPhotoDataUrl) {
         photoBox.innerHTML = `<img src="${customPhotoDataUrl}" alt="${p.name}" />`;
@@ -1501,20 +1592,24 @@
         `;
       }
 
-      // 6ステータス描画
+      // 10ステータス描画
       const statDefs = [
-        { label: "オフェンス", key: "offense" },
-        { label: "ディフェンス", key: "defense" },
-        { label: "テクニック", key: "technique" },
-        { label: "スピード", key: "speed" },
-        { label: "パワー", key: "power" },
-        { label: "スタミナ", key: "stamina" }
+        { label: "オフェンス", key: "offense", fallback: 70 },
+        { label: "ディフェンス", key: "defense", fallback: 70 },
+        { label: "テクニック", key: "technique", fallback: 70 },
+        { label: "スピード", key: "speed", fallback: 70 },
+        { label: "パワー", key: "power", fallback: 70 },
+        { label: "スタミナ", key: "stamina", fallback: 70 },
+        { label: "シュート", key: "shoot", fallback: p.offense ?? 70 },
+        { label: "パス", key: "pass", fallback: p.technique ?? 70 },
+        { label: "メンタル", key: "mental", fallback: 70 },
+        { label: "フィジカル", key: "physical", fallback: p.power ?? 70 }
       ];
 
       const statsPanel = document.getElementById("stats-panel");
       statsPanel.innerHTML = "";
       statDefs.forEach(st => {
-        const val = Math.max(0, Math.min(100, Number(p[st.key]) || 0));
+        const val = numOrDefault(p[st.key], st.fallback);
         const rank = getRank(val);
         statsPanel.innerHTML += `
           <div class="stat-row">
