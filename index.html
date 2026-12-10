@@ -20,7 +20,7 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       background: #0f1218;
       color: #fff;
       font-family: 'M PLUS 1p', sans-serif;
@@ -29,11 +29,10 @@
 
     .app-shell {
       min-height: 100%;
-      padding: 10px 16px;
+      padding: 10px 16px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
       gap: 10px;
     }
 
@@ -48,7 +47,6 @@
       gap: 8px 12px;
       align-items: flex-end;
       border: 1px solid #2e374d;
-      flex-shrink: 0;
     }
 
     .controls label {
@@ -63,7 +61,7 @@
       flex-direction: column;
     }
 
-    .filter-row {
+    .filter-row, .action-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -81,7 +79,7 @@
       white-space: nowrap;
     }
 
-    input[type="text"], select {
+    input[type="text"], input[type="number"], select {
       background: #0f1218;
       color: #fff;
       border: 1px solid #3c4763;
@@ -90,16 +88,17 @@
       font-size: 12px;
     }
 
-    input[type="text"] { width: 195px; }
-    select.filter-select { width: 86px; }
-    select.size-select { width: 158px; }
+    input[type="text"] { width: 185px; }
+    select.filter-select { width: 82px; }
+    select.size-select { width: 152px; }
+    select.theme-select { width: 126px; }
     select.player-select { min-width: 185px; font-size: 13px; }
 
     button {
       background: var(--antlers-red);
       color: #fff;
       border: none;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 7px;
       font-weight: 900;
       font-size: 12px;
@@ -110,7 +109,66 @@
 
     button:hover { filter: brightness(1.15); }
     button.secondary { background: #2d374e; }
+    button.create { background: #0284c7; color: #fff; }
+    button.save { background: #16a34a; color: #fff; }
+    button.delete { background: #b91c1c; color: #fff; }
     button.download { background: #d99b16; color: #111; font-size: 13px; }
+
+    /* 選手追加・編集フォームパネル */
+    .editor-panel {
+      width: 100%;
+      max-width: 1280px;
+      background: #171d2b;
+      border: 1px solid #35415c;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .editor-panel.open {
+      display: flex;
+    }
+
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2c364d;
+      padding-bottom: 6px;
+    }
+
+    .editor-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffd966;
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 8px 10px;
+    }
+
+    .editor-grid .wide {
+      grid-column: span 2;
+    }
+
+    .editor-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .editor-grid label {
+      font-size: 11px;
+      color: #9fb0cc;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .editor-grid input, .editor-grid select {
+      width: 100%;
+    }
 
     .preview-stage {
       width: 100%;
@@ -243,7 +301,7 @@
       white-space: nowrap;
     }
 
-    /* 左カラム：画像＆総合サマリー */
+    /* 左カラム */
     .left-col {
       display: flex;
       flex-direction: column;
@@ -292,7 +350,7 @@
     }
 
     .ovr-label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
       color: var(--gold-accent);
       letter-spacing: 0.06em;
@@ -319,13 +377,14 @@
     }
 
     .ovr-style {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       color: #e2e8f0;
       text-align: right;
+      line-height: 1.35;
     }
 
-    /* 右カラム：上段に6ステータス、下段にコンパクトな特殊能力 */
+    /* 右カラム */
     .right-col {
       display: flex;
       flex-direction: column;
@@ -485,7 +544,6 @@
       color: #fff;
     }
 
-    /* 縦長画面用の追加プロフィールカード（16:9では非表示） */
     .profile-card {
       display: none;
       background: rgba(15, 20, 32, 0.92);
@@ -521,7 +579,7 @@
       color: #f8fafc;
     }
 
-    /* フッター（寸評） */
+    /* フッター（昨年成績＋寸評） */
     .card-footer {
       grid-column: 1 / -1;
       background: rgba(10, 14, 22, 0.92);
@@ -530,9 +588,18 @@
       padding: 8px 18px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 14px;
       z-index: 1;
       flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
     }
 
     .comment-tag {
@@ -546,7 +613,7 @@
     }
 
     .comment-text {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: #f0f4ff;
       white-space: nowrap;
@@ -554,7 +621,172 @@
       text-overflow: ellipsis;
     }
 
-    /* 4:5 インスタ投稿（1080x1350）：余白なく全画面を埋める構成 */
+    .last-stats-pill {
+      background: rgba(243, 198, 79, 0.14);
+      border: 1px solid var(--gold-accent);
+      color: #ffe89e;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 明るいポップパワプロテーマ（添付イメージ風の水色＆白基調） */
+    #card-canvas.theme-pop {
+      background: linear-gradient(160deg, #e0f4ff 0%, #f5fbff 52%, #d4eeff 100%);
+      border: 6px solid #38bdf8;
+      color: #0f172a;
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.25);
+    }
+
+    #card-canvas.theme-pop::before {
+      background-image: radial-gradient(rgba(14, 165, 233, 0.14) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+
+    #card-canvas.theme-pop .card-header {
+      background: linear-gradient(90deg, #ffffff 0%, #e8f6ff 100%);
+      border: 2.5px solid #60a5fa;
+    }
+
+    #card-canvas.theme-pop .uniform-num {
+      color: #0284c7;
+      text-shadow: 2px 2px 0 #bae6fd;
+    }
+
+    #card-canvas.theme-pop .player-name {
+      color: #0f172a;
+      text-shadow: none;
+    }
+
+    #card-canvas.theme-pop .sub-badge {
+      background: #f0f9ff;
+      color: #0f172a;
+      border: 1.5px solid #7dd3fc;
+    }
+
+    #card-canvas.theme-pop .photo-box {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      border: 2.5px solid #60a5fa;
+    }
+
+    #card-canvas.theme-pop .photo-placeholder {
+      color: #0369a1;
+    }
+
+    #card-canvas.theme-pop .ovr-strip {
+      background: #ffffff;
+      border: 2.5px solid #38bdf8;
+    }
+
+    #card-canvas.theme-pop .ovr-label {
+      color: #0284c7;
+    }
+
+    #card-canvas.theme-pop .ovr-val {
+      color: #0f172a;
+    }
+
+    #card-canvas.theme-pop .ovr-style {
+      color: #1e293b;
+    }
+
+    #card-canvas.theme-pop .stats-panel,
+    #card-canvas.theme-pop .specials-panel,
+    #card-canvas.theme-pop .profile-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid #7dd3fc;
+    }
+
+    #card-canvas.theme-pop .stat-label {
+      color: #0f172a;
+    }
+
+    #card-canvas.theme-pop .stat-rank {
+      text-shadow: none;
+    }
+
+    #card-canvas.theme-pop .stat-val {
+      color: #0f172a;
+    }
+
+    #card-canvas.theme-pop .stat-bar-bg {
+      background: #e2e8f0;
+      border: 1px solid #94a3b8;
+    }
+
+    #card-canvas.theme-pop .section-title {
+      color: #0369a1;
+      border-bottom: 2px solid #bae6fd;
+    }
+
+    #card-canvas.theme-pop .section-sub {
+      color: #475569;
+    }
+
+    #card-canvas.theme-pop .spec-chip {
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.14);
+      text-shadow: none;
+    }
+
+    #card-canvas.theme-pop .spec-gold {
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      color: #422006;
+      border-color: #fde047;
+    }
+
+    #card-canvas.theme-pop .spec-blue {
+      background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 100%);
+      color: #082f49;
+    }
+
+    #card-canvas.theme-pop .spec-red {
+      background: linear-gradient(180deg, #fecaca 0%, #f87171 100%);
+      color: #450a0a;
+    }
+
+    #card-canvas.theme-pop .spec-green {
+      background: linear-gradient(180deg, #bbf7d0 0%, #4ade80 100%);
+      color: #052e16;
+    }
+
+    #card-canvas.theme-pop .profile-item {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+    }
+
+    #card-canvas.theme-pop .profile-k {
+      color: #0284c7;
+    }
+
+    #card-canvas.theme-pop .profile-v {
+      color: #0f172a;
+    }
+
+    #card-canvas.theme-pop .card-footer {
+      background: #ffffff;
+      border: 2.5px solid #60a5fa;
+    }
+
+    #card-canvas.theme-pop .comment-tag {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    #card-canvas.theme-pop .comment-text {
+      color: #0f172a;
+    }
+
+    #card-canvas.theme-pop .last-stats-pill {
+      background: #e0f2fe;
+      border: 1.5px solid #0284c7;
+      color: #0369a1;
+    }
+
+    /* 4:5 インスタ投稿レイアウト */
     #card-canvas.ratio-4x5 {
       grid-template-columns: 390px 1fr;
       grid-template-rows: 96px 1fr auto 74px;
@@ -562,38 +794,15 @@
       gap: 14px;
     }
 
-    #card-canvas.ratio-4x5 .left-col {
-      gap: 14px;
-    }
+    #card-canvas.ratio-4x5 .left-col { gap: 14px; }
+    #card-canvas.ratio-4x5 .photo-box { flex: 1; min-height: 360px; }
+    #card-canvas.ratio-4x5 .right-col { gap: 14px; }
+    #card-canvas.ratio-4x5 .stats-panel { padding: 16px 20px; gap: 14px 20px; }
+    #card-canvas.ratio-4x5 .specials-panel { min-height: 250px; }
+    #card-canvas.ratio-4x5 .profile-card { display: block; grid-column: 1 / -1; }
+    #card-canvas.ratio-4x5 .profile-grid { grid-template-columns: repeat(4, 1fr); }
 
-    #card-canvas.ratio-4x5 .photo-box {
-      flex: 1;
-      min-height: 360px;
-    }
-
-    #card-canvas.ratio-4x5 .right-col {
-      gap: 14px;
-    }
-
-    #card-canvas.ratio-4x5 .stats-panel {
-      padding: 16px 20px;
-      gap: 14px 20px;
-    }
-
-    #card-canvas.ratio-4x5 .specials-panel {
-      min-height: 250px;
-    }
-
-    #card-canvas.ratio-4x5 .profile-card {
-      display: block;
-      grid-column: 1 / -1;
-    }
-
-    #card-canvas.ratio-4x5 .profile-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    /* 9:16 インスタストーリー（1080x1920）：上下左右の空白を詰めて全画面活用 */
+    /* 9:16 インスタストーリーレイアウト */
     #card-canvas.ratio-9x16 {
       grid-template-columns: 1fr;
       grid-template-rows: 104px 430px auto 390px auto 84px;
@@ -608,71 +817,26 @@
       align-items: stretch;
     }
 
-    #card-canvas.ratio-9x16 .photo-box {
-      height: 100%;
-    }
-
+    #card-canvas.ratio-9x16 .photo-box { height: 100%; }
     #card-canvas.ratio-9x16 .ovr-strip {
       flex-direction: column;
       justify-content: space-between;
       align-items: flex-start;
       padding: 18px;
     }
-
-    #card-canvas.ratio-9x16 .ovr-val {
-      font-size: 42px;
-    }
-
-    #card-canvas.ratio-9x16 .ovr-rank {
-      font-size: 38px;
-    }
-
-    #card-canvas.ratio-9x16 .ovr-style {
-      text-align: left;
-      font-size: 16px;
-      line-height: 1.5;
-    }
-
-    #card-canvas.ratio-9x16 .right-col {
-      display: contents;
-    }
-
-    #card-canvas.ratio-9x16 .stats-panel {
-      padding: 18px 20px;
-      gap: 14px 20px;
-    }
-
-    #card-canvas.ratio-9x16 .stat-label {
-      font-size: 17px;
-    }
-
+    #card-canvas.ratio-9x16 .ovr-val { font-size: 42px; }
+    #card-canvas.ratio-9x16 .ovr-rank { font-size: 38px; }
+    #card-canvas.ratio-9x16 .ovr-style { text-align: left; font-size: 16px; line-height: 1.5; }
+    #card-canvas.ratio-9x16 .right-col { display: contents; }
+    #card-canvas.ratio-9x16 .stats-panel { padding: 18px 20px; gap: 14px 20px; }
+    #card-canvas.ratio-9x16 .stat-label { font-size: 17px; }
     #card-canvas.ratio-9x16 .stat-rank,
-    #card-canvas.ratio-9x16 .stat-val {
-      font-size: 24px;
-    }
-
-    #card-canvas.ratio-9x16 .specials-panel {
-      padding: 16px 20px;
-    }
-
-    #card-canvas.ratio-9x16 .spec-chip {
-      font-size: 16px;
-      padding: 8px 10px;
-    }
-
-    #card-canvas.ratio-9x16 .profile-card {
-      display: block;
-    }
-
-    #card-canvas.ratio-9x16 .profile-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    #card-canvas.ratio-9x16 .comment-text {
-      white-space: normal;
-      font-size: 16px;
-      line-height: 1.4;
-    }
+    #card-canvas.ratio-9x16 .stat-val { font-size: 24px; }
+    #card-canvas.ratio-9x16 .specials-panel { padding: 16px 20px; }
+    #card-canvas.ratio-9x16 .spec-chip { font-size: 16px; padding: 8px 10px; }
+    #card-canvas.ratio-9x16 .profile-card { display: block; }
+    #card-canvas.ratio-9x16 .profile-grid { grid-template-columns: repeat(4, 1fr); }
+    #card-canvas.ratio-9x16 .comment-text { white-space: normal; font-size: 15px; line-height: 1.35; }
   </style>
 </head>
 <body>
@@ -714,17 +878,28 @@
       </div>
 
       <div class="control-group">
-        <label>選手選択</label>
-        <select id="playerSelect" class="player-select" onchange="renderSelectedPlayer()"></select>
+        <label>選手選択＆編集操作</label>
+        <div class="action-row">
+          <select id="playerSelect" class="player-select" onchange="onSelectChange()"></select>
+          <button class="create" onclick="startCreatePlayer()">＋ 新規作成</button>
+          <button class="secondary" onclick="toggleEditor(true)">編集</button>
+          <button class="delete" onclick="deleteCurrentPlayer()">削除</button>
+        </div>
       </div>
 
       <div class="control-group">
-        <label>出力サイズ</label>
-        <select id="outputSize" class="size-select" onchange="applyOutputSize()">
-          <option value="16x9">YouTubeサムネ (16:9)</option>
-          <option value="4x5">インスタ投稿 (4:5)</option>
-          <option value="9x16">インスタストーリー (9:16)</option>
-        </select>
+        <label>テーマ / 出力サイズ</label>
+        <div class="filter-row">
+          <select id="cardTheme" class="theme-select" onchange="applyTheme()">
+            <option value="dark">ダーク重厚</option>
+            <option value="pop">ポップライト</option>
+          </select>
+          <select id="outputSize" class="size-select" onchange="applyOutputSize()">
+            <option value="16x9">YouTubeサムネ (16:9)</option>
+            <option value="4x5">インスタ投稿 (4:5)</option>
+            <option value="9x16">インスタストーリー (9:16)</option>
+          </select>
+        </div>
       </div>
 
       <div class="control-group">
@@ -735,8 +910,106 @@
       <button class="download" onclick="downloadCardImage()">PNG画像を作成・保存</button>
     </div>
 
+    <!-- 選手 追加・編集フォーム -->
+    <div class="editor-panel" id="editor-panel">
+      <div class="editor-header">
+        <span class="editor-title" id="editor-mode-label">選手データの編集</span>
+        <div class="action-row">
+          <button class="save" onclick="saveFormPlayer()">保存</button>
+          <button class="secondary" onclick="toggleEditor(false)">閉じる</button>
+        </div>
+      </div>
+      <div class="editor-grid">
+        <div>
+          <label>背番号</label>
+          <input type="text" id="f-number" />
+        </div>
+        <div>
+          <label>選手名</label>
+          <input type="text" id="f-name" />
+        </div>
+        <div>
+          <label>ポジション</label>
+          <select id="f-pos">
+            <option value="GK">GK</option>
+            <option value="DF">DF</option>
+            <option value="MF">MF</option>
+            <option value="FW">FW</option>
+          </select>
+        </div>
+        <div>
+          <label>サブポジ</label>
+          <input type="text" id="f-subPos" placeholder="ST / OMF" />
+        </div>
+        <div>
+          <label>年齢</label>
+          <input type="text" id="f-age" placeholder="25歳" />
+        </div>
+        <div>
+          <label>登録区分</label>
+          <select id="f-regType">
+            <option value="トップ">トップ</option>
+            <option value="2種">2種</option>
+          </select>
+        </div>
+        <div>
+          <label>身長</label>
+          <input type="text" id="f-height" placeholder="180cm" />
+        </div>
+        <div>
+          <label>体重</label>
+          <input type="text" id="f-weight" placeholder="74kg" />
+        </div>
+        <div>
+          <label>利き足</label>
+          <select id="f-foot">
+            <option value="">-</option>
+            <option value="右">右</option>
+            <option value="左">左</option>
+            <option value="両">両</option>
+          </select>
+        </div>
+        <div>
+          <label>オフェンス</label>
+          <input type="number" id="f-offense" min="0" max="100" />
+        </div>
+        <div>
+          <label>ディフェンス</label>
+          <input type="number" id="f-defense" min="0" max="100" />
+        </div>
+        <div>
+          <label>テクニック</label>
+          <input type="number" id="f-technique" min="0" max="100" />
+        </div>
+        <div>
+          <label>スピード</label>
+          <input type="number" id="f-speed" min="0" max="100" />
+        </div>
+        <div>
+          <label>パワー</label>
+          <input type="number" id="f-power" min="0" max="100" />
+        </div>
+        <div>
+          <label>スタミナ</label>
+          <input type="number" id="f-stamina" min="0" max="100" />
+        </div>
+        <div class="wide">
+          <label>昨年成績</label>
+          <input type="text" id="f-lastStats" placeholder="例: 30試合 9G 5A" />
+        </div>
+        <div class="wide">
+          <label>特殊能力（カンマ区切り・最大9個 / 例: gold:決定力,blue:闘争心,red:気性難）</label>
+          <input type="text" id="f-specials" />
+        </div>
+        <div class="full">
+          <label>寸評（SCOUT NOTE）</label>
+          <input type="text" id="f-comment" />
+        </div>
+      </div>
+    </div>
+
     <div class="preview-stage">
-      <div id="card-canvas" class="ratio-16x9">
+      <div id="card-canvas" class="ratio-16x9 theme-dark">
         <!-- ヘッダー -->
         <div class="card-header">
           <div class="player-title">
@@ -799,22 +1072,28 @@
               <div class="profile-v" id="prof-foot">-</div>
             </div>
             <div class="profile-item">
-              <div class="profile-k">サブポジション</div>
-              <div class="profile-v" id="prof-subpos">CMF / OMF</div>
+              <div class="profile-k">昨年成績</div>
+              <div class="profile-v" id="prof-last">-</div>
             </div>
           </div>
         </div>
 
         <!-- フッター -->
         <div class="card-footer">
-          <div class="comment-tag">SCOUT NOTE</div>
-          <div class="comment-text" id="view-comment">圧倒的な視野とキック精度で試合のリズムを操る司令塔。大一番での勝負強さも健在。</div>
+          <div class="footer-left">
+            <div class="comment-tag">SCOUT NOTE</div>
+            <div class="comment-text" id="view-comment">圧倒的な視野とキック精度で試合のリズムを操る司令塔。大一番での勝負強さも健在。</div>
+          </div>
+          <div class="last-stats-pill" id="view-last-stats">昨年: 26試合 3G 6A</div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    const STORAGE_KEY_PLAYERS = "antlers_pawapuro_players_v1";
+    const STORAGE_KEY_GAS_URL = "antlers_pawapuro_gas_url";
+
     const SIZE_CONFIG = {
       "16x9": { width: 1280, height: 720, suffix: "yt_16x9" },
       "4x5":  { width: 1080, height: 1350, suffix: "ig_post_4x5" },
@@ -826,6 +1105,7 @@
         number: "10", name: "柴崎 岳", pos: "MF", subPos: "CMF / OMF", age: "34歳", regType: "トップ",
         height: "175cm", weight: "68kg", foot: "",
         offense: 78, defense: 72, technique: 91, speed: 68, power: 70, stamina: 77,
+        lastStats: "26試合 3G 6A",
         specials: "gold:ゲームメーカー,blue:キラーパス,blue:戦術眼,blue:FK名人",
         comment: "圧倒的な視野とキック精度で試合のリズムを操る司令塔。大一番での勝負強さも健在。"
       },
@@ -833,6 +1113,7 @@
         number: "1", name: "早川 友基", pos: "GK", subPos: "-", age: "27歳", regType: "トップ",
         height: "187cm", weight: "81kg", foot: "右",
         offense: 42, defense: 87, technique: 74, speed: 72, power: 80, stamina: 84,
+        lastStats: "38試合 36失点",
         specials: "gold:守護神,blue:1対1キーパー,blue:ハイボール処理,blue:低弾道パント",
         comment: "至近距離のシュートストップと安定したビルドアップで最終ラインを支える守護神。"
       },
@@ -840,18 +1121,42 @@
         number: "30", name: "吉田 湊海", pos: "FW", subPos: "ST / WG", age: "18歳", regType: "2種",
         height: "172cm", weight: "72kg", foot: "右",
         offense: 74, defense: 48, technique: 76, speed: 82, power: 72, stamina: 74,
+        lastStats: "2種登録 / U-18主力",
         specials: "blue:スピードスター,blue:裏抜け,green:2種登録",
         comment: "抜群のスピードと飛び出しで前線にフレッシュな勢いをもたらす2種登録FW。"
       }
     ];
 
-    let allPlayers = [...SAMPLE_PLAYERS];
-    let filteredPlayers = [...SAMPLE_PLAYERS];
+    let allPlayers = loadSavedPlayers();
+    let filteredPlayers = [...allPlayers];
     let customPhotoDataUrl = "";
+    let editingIndexInAll = null; // null なら新規作成モード
+
+    function loadSavedPlayers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PLAYERS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...SAMPLE_PLAYERS];
+    }
+
+    function savePlayersToStorage() {
+      localStorage.setItem(STORAGE_KEY_PLAYERS, JSON.stringify(allPlayers));
+    }
 
     function getCurrentSizeConfig() {
       const key = document.getElementById("outputSize")?.value || "16x9";
       return SIZE_CONFIG[key] || SIZE_CONFIG["16x9"];
+    }
+
+    function applyTheme() {
+      const theme = document.getElementById("cardTheme")?.value || "dark";
+      const card = document.getElementById("card-canvas");
+      card.classList.remove("theme-dark", "theme-pop");
+      card.classList.add(`theme-${theme}`);
     }
 
     function applyOutputSize() {
@@ -870,11 +1175,13 @@
     function fitPreviewZoom() {
       const card = document.getElementById("card-canvas");
       const controls = document.getElementById("controls-bar");
+      const editor = document.getElementById("editor-panel");
       if (!card || !controls) return;
 
       const cfg = getCurrentSizeConfig();
       const availW = window.innerWidth - 32;
-      const availH = window.innerHeight - controls.offsetHeight - 36;
+      const extraH = controls.offsetHeight + (editor && editor.classList.contains("open") ? editor.offsetHeight + 10 : 0);
+      const availH = window.innerHeight - extraH - 36;
       const zoom = Math.max(0.2, Math.min(1, availW / cfg.width, availH / cfg.height));
       card.style.zoom = zoom;
     }
@@ -933,7 +1240,6 @@
     async function loadPlayers() {
       const url = document.getElementById("gasUrl").value.trim();
       if (!url) {
-        allPlayers = [...SAMPLE_PLAYERS];
         populateSelect();
         return;
       }
@@ -943,7 +1249,8 @@
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
           allPlayers = data;
-          localStorage.setItem("antlers_pawapuro_gas_url", url);
+          savePlayersToStorage();
+          localStorage.setItem(STORAGE_KEY_GAS_URL, url);
           populateSelect();
           alert(`${allPlayers.length}件の選手データを読み込みました！`);
         } else {
@@ -955,7 +1262,7 @@
       }
     }
 
-    function populateSelect() {
+    function populateSelect(selectTargetPlayer = null) {
       const posFilter = document.getElementById("filterPos").value;
       const ageFilter = document.getElementById("filterAge").value;
       const footFilter = document.getElementById("filterFoot").value;
@@ -990,7 +1297,9 @@
         return;
       }
 
+      let targetIdx = 0;
       filteredPlayers.forEach((p, idx) => {
+        if (selectTargetPlayer && p === selectTargetPlayer) targetIdx = idx;
         const opt = document.createElement("option");
         opt.value = idx;
         const t2 = isType2(p) ? " [2種]" : "";
@@ -999,8 +1308,140 @@
         select.appendChild(opt);
       });
 
-      select.value = "0";
+      select.value = String(targetIdx);
       renderSelectedPlayer();
+    }
+
+    function onSelectChange() {
+      renderSelectedPlayer();
+      const editor = document.getElementById("editor-panel");
+      if (editor.classList.contains("open")) {
+        fillEditorFromCurrentPlayer();
+      }
+    }
+
+    function toggleEditor(show) {
+      const panel = document.getElementById("editor-panel");
+      if (show) {
+        panel.classList.add("open");
+        fillEditorFromCurrentPlayer();
+      } else {
+        panel.classList.remove("open");
+      }
+      fitPreviewZoom();
+    }
+
+    function fillEditorFromCurrentPlayer() {
+      const idx = Number(document.getElementById("playerSelect").value || 0);
+      const p = filteredPlayers[idx];
+      if (!p) {
+        startCreatePlayer();
+        return;
+      }
+      editingIndexInAll = allPlayers.indexOf(p);
+      document.getElementById("editor-mode-label").textContent = `編集中：#${p.number || ""} ${p.name || ""}`;
+
+      document.getElementById("f-number").value = p.number ?? "";
+      document.getElementById("f-name").value = p.name ?? "";
+      document.getElementById("f-pos").value = String(p.pos || "FW").toUpperCase();
+      document.getElementById("f-subPos").value = p.subPos ?? "";
+      document.getElementById("f-age").value = p.age ?? "";
+      document.getElementById("f-regType").value = isType2(p) ? "2種" : (p.regType || "トップ");
+      document.getElementById("f-height").value = p.height ?? "";
+      document.getElementById("f-weight").value = p.weight ?? "";
+      document.getElementById("f-foot").value = normalizeFoot(p.foot);
+      document.getElementById("f-offense").value = p.offense ?? 70;
+      document.getElementById("f-defense").value = p.defense ?? 70;
+      document.getElementById("f-technique").value = p.technique ?? 70;
+      document.getElementById("f-speed").value = p.speed ?? 70;
+      document.getElementById("f-power").value = p.power ?? 70;
+      document.getElementById("f-stamina").value = p.stamina ?? 70;
+      document.getElementById("f-lastStats").value = p.lastStats ?? "";
+      document.getElementById("f-specials").value = p.specials ?? "";
+      document.getElementById("f-comment").value = p.comment ?? "";
+    }
+
+    function startCreatePlayer() {
+      editingIndexInAll = null;
+      document.getElementById("editor-mode-label").textContent = "新規選手の作成";
+
+      document.getElementById("f-number").value = "";
+      document.getElementById("f-name").value = "";
+      document.getElementById("f-pos").value = "FW";
+      document.getElementById("f-subPos").value = "";
+      document.getElementById("f-age").value = "";
+      document.getElementById("f-regType").value = "トップ";
+      document.getElementById("f-height").value = "";
+      document.getElementById("f-weight").value = "";
+      document.getElementById("f-foot").value = "右";
+      document.getElementById("f-offense").value = 75;
+      document.getElementById("f-defense").value = 70;
+      document.getElementById("f-technique").value = 75;
+      document.getElementById("f-speed").value = 75;
+      document.getElementById("f-power").value = 75;
+      document.getElementById("f-stamina").value = 75;
+      document.getElementById("f-lastStats").value = "";
+      document.getElementById("f-specials").value = "";
+      document.getElementById("f-comment").value = "";
+
+      document.getElementById("editor-panel").classList.add("open");
+      fitPreviewZoom();
+    }
+
+    function saveFormPlayer() {
+      const name = document.getElementById("f-name").value.trim();
+      if (!name) {
+        alert("選手名を入力してください。");
+        return;
+      }
+
+      const playerObj = {
+        number: document.getElementById("f-number").value.trim(),
+        name,
+        pos: document.getElementById("f-pos").value,
+        subPos: document.getElementById("f-subPos").value.trim(),
+        age: document.getElementById("f-age").value.trim(),
+        regType: document.getElementById("f-regType").value,
+        height: document.getElementById("f-height").value.trim(),
+        weight: document.getElementById("f-weight").value.trim(),
+        foot: document.getElementById("f-foot").value,
+        offense: Number(document.getElementById("f-offense").value) || 0,
+        defense: Number(document.getElementById("f-defense").value) || 0,
+        technique: Number(document.getElementById("f-technique").value) || 0,
+        speed: Number(document.getElementById("f-speed").value) || 0,
+        power: Number(document.getElementById("f-power").value) || 0,
+        stamina: Number(document.getElementById("f-stamina").value) || 0,
+        lastStats: document.getElementById("f-lastStats").value.trim(),
+        specials: document.getElementById("f-specials").value.trim(),
+        comment: document.getElementById("f-comment").value.trim()
+      };
+
+      if (editingIndexInAll !== null && editingIndexInAll >= 0 && editingIndexInAll < allPlayers.length) {
+        allPlayers[editingIndexInAll] = playerObj;
+      } else {
+        allPlayers.push(playerObj);
+        editingIndexInAll = allPlayers.length - 1;
+      }
+
+      savePlayersToStorage();
+      populateSelect(playerObj);
+      alert("選手データを保存しました！");
+    }
+
+    function deleteCurrentPlayer() {
+      const idx = Number(document.getElementById("playerSelect").value || 0);
+      const p = filteredPlayers[idx];
+      if (!p) return;
+
+      if (!confirm(`「#${p.number || ""} ${p.name}」を削除しますか？`)) return;
+
+      const realIdx = allPlayers.indexOf(p);
+      if (realIdx >= 0) {
+        allPlayers.splice(realIdx, 1);
+        savePlayersToStorage();
+      }
+      editingIndexInAll = null;
+      populateSelect();
     }
 
     function renderSelectedPlayer() {
@@ -1019,6 +1460,7 @@
       const fText = fNorm ? `${fNorm}足` : "-";
       const subText = p.subPos || "-";
       const regText = isType2(p) ? "2種登録" : (p.regType || "トップ");
+      const lastText = p.lastStats ? String(p.lastStats) : "-";
 
       document.getElementById("view-number").textContent = p.number ?? "";
       document.getElementById("view-name").textContent = p.name ?? "";
@@ -1026,11 +1468,12 @@
       document.getElementById("view-age").textContent = p.age ?? "";
       document.getElementById("view-spec-info").textContent = `${hText} / ${wText} / ${fText}`;
       document.getElementById("view-comment").textContent = p.comment ?? "";
+      document.getElementById("view-last-stats").textContent = `昨年: ${lastText}`;
 
       document.getElementById("prof-reg").textContent = regText;
       document.getElementById("prof-body").textContent = `${hText} / ${wText}`;
       document.getElementById("prof-foot").textContent = fText;
-      document.getElementById("prof-subpos").textContent = subText;
+      document.getElementById("prof-last").textContent = lastText;
 
       const type2Badge = document.getElementById("view-type2");
       type2Badge.style.display = isType2(p) ? "inline-block" : "none";
@@ -1141,6 +1584,7 @@
       const name = document.getElementById("view-name").textContent.replace(/\s+/g, "_");
       const num = document.getElementById("view-number").textContent;
       const cfg = getCurrentSizeConfig();
+      const theme = document.getElementById("cardTheme")?.value || "dark";
       const prevZoom = target.style.zoom;
       target.style.zoom = "1";
 
@@ -1153,7 +1597,7 @@
         });
 
         const link = document.createElement("a");
-        link.download = `antlers_${num}_${name}_${cfg.suffix}.png`;
+        link.download = `antlers_${num}_${name}_${theme}_${cfg.suffix}.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
       } finally {
@@ -1163,14 +1607,13 @@
 
     window.addEventListener("resize", fitPreviewZoom);
     window.addEventListener("DOMContentLoaded", () => {
+      applyTheme();
       applyOutputSize();
-      const savedUrl = localStorage.getItem("antlers_pawapuro_gas_url");
+      const savedUrl = localStorage.getItem(STORAGE_KEY_GAS_URL);
       if (savedUrl) {
         document.getElementById("gasUrl").value = savedUrl;
-        loadPlayers();
-      } else {
-        populateSelect();
       }
+      populateSelect();
     });
   </script>
 </body>
