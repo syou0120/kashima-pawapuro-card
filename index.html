@@ -66,7 +66,7 @@
     .filter-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
@@ -90,15 +90,16 @@
       font-size: 12px;
     }
 
-    input[type="text"] { width: 210px; }
-    select.filter-select { width: 92px; }
-    select.player-select { min-width: 195px; font-size: 13px; }
+    input[type="text"] { width: 195px; }
+    select.filter-select { width: 86px; }
+    select.size-select { width: 148px; }
+    select.player-select { min-width: 185px; font-size: 13px; }
 
     button {
       background: var(--antlers-red);
       color: #fff;
       border: none;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 7px;
       font-weight: 900;
       font-size: 12px;
@@ -118,7 +119,7 @@
       align-items: flex-start;
     }
 
-    /* 16:9 固定キャンバス (1280 x 720) */
+    /* ベースキャンバス（サイズはJSで16:9 / 4:5 / 9:16に切り替え） */
     #card-canvas {
       width: 1280px;
       height: 720px;
@@ -146,7 +147,7 @@
 
     /* ヘッダー */
     .card-header {
-      grid-column: 1 / 3;
+      grid-column: 1 / -1;
       background: linear-gradient(90deg, rgba(158,27,50,0.95), rgba(20,25,38,0.9));
       border: 2px solid var(--gold-accent);
       border-radius: 12px;
@@ -154,28 +155,34 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       z-index: 1;
     }
 
     .player-title {
       display: flex;
       align-items: baseline;
-      gap: 16px;
+      gap: 14px;
+      min-width: 0;
     }
 
     .uniform-num {
       font-family: 'Oswald', sans-serif;
-      font-size: 58px;
+      font-size: 56px;
       line-height: 1;
       color: var(--gold-accent);
       text-shadow: 3px 3px 0 #000;
+      flex-shrink: 0;
     }
 
     .player-name {
-      font-size: 46px;
+      font-size: 44px;
       font-weight: 900;
       letter-spacing: 0.04em;
       text-shadow: 3px 3px 0 #000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .player-meta {
@@ -184,13 +191,14 @@
       gap: 8px;
       flex-wrap: wrap;
       justify-content: flex-end;
+      flex-shrink: 0;
     }
 
     /* ポジション別カラー */
     .pos-badge {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 900;
-      padding: 5px 16px;
+      padding: 5px 15px;
       border-radius: 8px;
       border: 2px solid #fff;
       box-shadow: 0 4px 10px rgba(0,0,0,0.4);
@@ -232,9 +240,10 @@
       background: #ffd966;
       color: #1a1200;
       border: 1px solid #fff3b0;
+      white-space: nowrap;
     }
 
-    /* 左カラム：パワプロ風キャラ＆基本パラメータ */
+    /* 左カラム：画像＆基本パラメータ */
     .left-col {
       display: flex;
       flex-direction: column;
@@ -244,8 +253,8 @@
     }
 
     .photo-box {
-      height: 196px;
-      background: radial-gradient(circle at 50% 35%, rgba(255,215,100,0.16), rgba(10, 14, 22, 0.92));
+      height: 210px;
+      background: radial-gradient(circle at 50% 35%, rgba(255,215,100,0.14), rgba(10, 14, 22, 0.92));
       border: 2px solid #4c5875;
       border-radius: 12px;
       display: flex;
@@ -262,22 +271,12 @@
       object-fit: cover;
     }
 
-    .photo-box svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .photo-caption {
-      position: absolute;
-      bottom: 6px;
-      right: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(0,0,0,0.65);
-      color: #e2e8f0;
-      padding: 2px 7px;
-      border-radius: 5px;
-      border: 1px solid rgba(255,255,255,0.2);
+    .photo-placeholder {
+      color: #8ea0c4;
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.5;
+      padding: 12px;
     }
 
     .stats-panel {
@@ -419,7 +418,7 @@
 
     /* フッター（寸評） */
     .card-footer {
-      grid-column: 1 / 3;
+      grid-column: 1 / -1;
       background: rgba(10, 14, 22, 0.92);
       border: 2px solid #4c5875;
       border-radius: 12px;
@@ -444,6 +443,40 @@
       font-size: 17px;
       font-weight: 700;
       color: #f0f4ff;
+    }
+
+    /* 縦長（4:5 インスタ投稿 / 9:16 ストーリー）レイアウト調整 */
+    #card-canvas.ratio-4x5,
+    #card-canvas.ratio-9x16 {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto 1fr auto;
+      padding: 28px;
+      gap: 16px;
+    }
+
+    #card-canvas.ratio-4x5 .left-col,
+    #card-canvas.ratio-9x16 .left-col {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    #card-canvas.ratio-4x5 .photo-box {
+      height: auto;
+      min-height: 220px;
+    }
+
+    #card-canvas.ratio-9x16 .left-col {
+      grid-template-columns: 1fr;
+    }
+
+    #card-canvas.ratio-9x16 .photo-box {
+      height: 300px;
+    }
+
+    #card-canvas.ratio-9x16 .specials-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
   </style>
 </head>
@@ -491,7 +524,16 @@
       </div>
 
       <div class="control-group">
-        <label>カスタム画像（任意）</label>
+        <label>出力サイズ</label>
+        <select id="outputSize" class="size-select" onchange="applyOutputSize()">
+          <option value="16x9">YouTubeサムネ (16:9)</option>
+          <option value="4x5">インスタ投稿 (4:5)</option>
+          <option value="9x16">インスタストーリー (9:16)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>画像差替（任意）</label>
         <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)" />
       </div>
 
@@ -499,7 +541,7 @@
     </div>
 
     <div class="preview-stage">
-      <div id="card-canvas">
+      <div id="card-canvas" class="ratio-16x9">
         <!-- ヘッダー -->
         <div class="card-header">
           <div class="player-title">
@@ -537,6 +579,12 @@
   </div>
 
   <script>
+    const SIZE_CONFIG = {
+      "16x9": { width: 1280, height: 720, suffix: "yt_16x9" },
+      "4x5":  { width: 1080, height: 1350, suffix: "ig_post_4x5" },
+      "9x16": { width: 1080, height: 1920, suffix: "ig_story_9x16" }
+    };
+
     const SAMPLE_PLAYERS = [
       {
         number: "40", name: "鈴木 優磨", pos: "FW", subPos: "ST / OMF", age: "30歳", regType: "トップ",
@@ -565,14 +613,33 @@
     let filteredPlayers = [...SAMPLE_PLAYERS];
     let customPhotoDataUrl = "";
 
+    function getCurrentSizeConfig() {
+      const key = document.getElementById("outputSize")?.value || "16x9";
+      return SIZE_CONFIG[key] || SIZE_CONFIG["16x9"];
+    }
+
+    function applyOutputSize() {
+      const key = document.getElementById("outputSize").value || "16x9";
+      const cfg = SIZE_CONFIG[key] || SIZE_CONFIG["16x9"];
+      const card = document.getElementById("card-canvas");
+
+      card.classList.remove("ratio-16x9", "ratio-4x5", "ratio-9x16");
+      card.classList.add(`ratio-${key}`);
+      card.style.width = `${cfg.width}px`;
+      card.style.height = `${cfg.height}px`;
+
+      fitPreviewZoom();
+    }
+
     function fitPreviewZoom() {
       const card = document.getElementById("card-canvas");
       const controls = document.getElementById("controls-bar");
       if (!card || !controls) return;
 
+      const cfg = getCurrentSizeConfig();
       const availW = window.innerWidth - 32;
       const availH = window.innerHeight - controls.offsetHeight - 36;
-      const zoom = Math.max(0.25, Math.min(1, availW / 1280, availH / 720));
+      const zoom = Math.max(0.2, Math.min(1, availW / cfg.width, availH / cfg.height));
       card.style.zoom = zoom;
     }
 
@@ -604,68 +671,6 @@
     function isType2(player) {
       const raw = String(player.regType || player.type2 || player.category || "").trim();
       return raw.includes("2種") || raw.includes("第2種") || raw.toLowerCase() === "type2";
-    }
-
-    // パワプロ風デフォルメキャラSVG生成
-    function buildPawapuroAvatarSVG(player) {
-      const pos = String(player.pos || "FW").toUpperCase();
-      const bodyColorMap = {
-        GK: "#eab308",
-        DF: "#2563eb",
-        MF: "#16a34a",
-        FW: "#dc2626"
-      };
-      const jerseyColor = bodyColorMap[pos] || "#9e1b32";
-
-      // 名前や背番号から髪色・髪型バリエーションを安定決定
-      const seedStr = `${player.number || ""}_${player.name || ""}`;
-      let hash = 0;
-      for (let i = 0; i < seedStr.length; i++) {
-        hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
-      }
-      const hairColors = ["#1c1917", "#3b2818", "#5c3a21", "#27272a", "#78350f"];
-      const hairColor = hairColors[hash % hairColors.length];
-      const hairStyle = hash % 3; // 0: ギザギザ前髪, 1: センター分け/短髪, 2: スポーティ前髪
-
-      const powerVal = Number(player.power) || 75;
-      const shoulderRx = powerVal >= 82 ? 68 : (powerVal >= 72 ? 60 : 53);
-
-      const hairPath = hairStyle === 0
-        ? `<path d="M142 64 Q190 12 238 64 L232 42 L214 54 L196 34 L178 55 L158 38 Z" fill="${hairColor}" stroke="#000" stroke-width="4" stroke-linejoin="round"/>`
-        : hairStyle === 1
-        ? `<path d="M144 66 Q190 16 236 66 Q216 42 190 52 Q164 42 144 66 Z" fill="${hairColor}" stroke="#000" stroke-width="4" stroke-linejoin="round"/>`
-        : `<path d="M143 65 Q190 14 237 65 L226 44 L190 50 L154 44 Z" fill="${hairColor}" stroke="#000" stroke-width="4" stroke-linejoin="round"/>`;
-
-      return `
-        <svg viewBox="0 0 380 196" xmlns="http://www.w3.org/2000/svg">
-          <!-- 背景のスピード線風アクセント -->
-          <circle cx="190" cy="110" r="78" fill="rgba(255,255,255,0.05)" />
-          <!-- 胴体・ユニフォーム（パワプロ風二頭身デフォルメ） -->
-          <ellipse cx="190" cy="168" rx="${shoulderRx}" ry="42" fill="${jerseyColor}" stroke="#000" stroke-width="5" />
-          <path d="M144 134 L190 152 L236 134" fill="none" stroke="#fff" stroke-width="4" opacity="0.85" />
-          <!-- 首 -->
-          <rect x="176" y="114" width="28" height="22" rx="8" fill="#f5cfa0" stroke="#000" stroke-width="4" />
-          <!-- 大きめの顔 -->
-          <ellipse cx="190" cy="84" rx="52" ry="44" fill="#f7d5aa" stroke="#000" stroke-width="5" />
-          <!-- ほっぺ -->
-          <ellipse cx="156" cy="94" rx="9" ry="5" fill="#f472b6" opacity="0.45" />
-          <ellipse cx="224" cy="94" rx="9" ry="5" fill="#f472b6" opacity="0.45" />
-          <!-- パワプロ風大きめ瞳 -->
-          <ellipse cx="170" cy="84" rx="11" ry="14" fill="#fff" stroke="#000" stroke-width="3.5" />
-          <ellipse cx="210" cy="84" rx="11" ry="14" fill="#fff" stroke="#000" stroke-width="3.5" />
-          <circle cx="172" cy="85" r="7" fill="#111827" />
-          <circle cx="212" cy="85" r="7" fill="#111827" />
-          <circle cx="174" cy="81" r="3" fill="#fff" />
-          <circle cx="214" cy="81" r="3" fill="#fff" />
-          <!-- 眉毛・口 -->
-          <path d="M158 66 L181 71" stroke="${hairColor}" stroke-width="5" stroke-linecap="round" />
-          <path d="M222 66 L199 71" stroke="${hairColor}" stroke-width="5" stroke-linecap="round" />
-          <path d="M179 104 Q190 112 201 104" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" />
-          <!-- 髪 -->
-          ${hairPath}
-        </svg>
-        <div class="photo-caption">PAWAPURO STYLE / 画像選択で差替可</div>
-      `;
     }
 
     async function loadPlayers() {
@@ -766,17 +771,17 @@
       const type2Badge = document.getElementById("view-type2");
       type2Badge.style.display = isType2(p) ? "inline-block" : "none";
 
-      // 画像描画（カスタム画像があれば優先、なければパワプロ風SVG）
+      // 画像描画（カスタム画像 → images/背番号.png → 未配置案内）
       const photoBox = document.getElementById("photo-box");
       if (customPhotoDataUrl) {
-        photoBox.innerHTML = `<img src="${customPhotoDataUrl}" alt="player" />`;
+        photoBox.innerHTML = `<img src="${customPhotoDataUrl}" alt="${p.name}" />`;
       } else {
         const imgPath = `images/${p.number}.png`;
         photoBox.innerHTML = `
           <img src="${imgPath}" alt="${p.name}"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div class="photo-placeholder" style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">
-            images/${p.number}.png 未配置<br>（画像選択から指定可）
+            images/${p.number}.png 未配置<br>（画像差替から指定可）
           </div>
         `;
       }
@@ -856,6 +861,7 @@
       const target = document.getElementById("card-canvas");
       const name = document.getElementById("view-name").textContent.replace(/\s+/g, "_");
       const num = document.getElementById("view-number").textContent;
+      const cfg = getCurrentSizeConfig();
       const prevZoom = target.style.zoom;
       target.style.zoom = "1";
 
@@ -868,7 +874,7 @@
         });
 
         const link = document.createElement("a");
-        link.download = `antlers_${num}_${name}.png`;
+        link.download = `antlers_${num}_${name}_${cfg.suffix}.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
       } finally {
@@ -878,7 +884,7 @@
 
     window.addEventListener("resize", fitPreviewZoom);
     window.addEventListener("DOMContentLoaded", () => {
-      fitPreviewZoom();
+      applyOutputSize();
       const savedUrl = localStorage.getItem("antlers_pawapuro_gas_url");
       if (savedUrl) {
         document.getElementById("gasUrl").value = savedUrl;
