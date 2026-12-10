@@ -17,37 +17,47 @@
     }
 
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      padding: 12px 16px;
+      padding: 0;
+      width: 100%;
+      height: 100%;
       background: #0f1218;
       color: #fff;
       font-family: 'M PLUS 1p', sans-serif;
-      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      height: 100%;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
     }
 
     .controls {
       width: 100%;
       max-width: 1280px;
-      margin: 0 auto 12px;
       background: #1c2230;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 10px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       border: 1px solid #2e374d;
+      flex-shrink: 0;
     }
 
     .controls label {
       font-size: 11px;
       color: #aab4c8;
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .control-group {
@@ -59,21 +69,22 @@
       background: #0f1218;
       color: #fff;
       border: 1px solid #3c4763;
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12px;
     }
 
-    input[type="text"] { width: 280px; }
+    input[type="text"] { width: 250px; }
+    input[type="file"] { font-size: 11px; max-width: 190px; }
 
     button {
       background: var(--antlers-red);
       color: #fff;
       border: none;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 7px;
       font-weight: 900;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
       transition: 0.15s;
       margin-top: auto;
@@ -83,19 +94,14 @@
     button.secondary { background: #2d374e; }
     button.download { background: #d99b16; color: #111; }
 
-    /* プレビュー枠（JSで自動縮小） */
-    .preview-wrapper {
+    .preview-stage {
+      flex: 1;
       width: 100%;
+      min-height: 0;
       display: flex;
+      align-items: center;
       justify-content: center;
-      align-items: flex-start;
       overflow: hidden;
-    }
-
-    .scale-container {
-      width: 1280px;
-      height: 720px;
-      transform-origin: top center;
     }
 
     /* 16:9 固定キャンバス (1280 x 720) */
@@ -124,7 +130,6 @@
       pointer-events: none;
     }
 
-    /* ヘッダー */
     .card-header {
       grid-column: 1 / 3;
       background: linear-gradient(90deg, rgba(158,27,50,0.95), rgba(20,25,38,0.9));
@@ -183,7 +188,6 @@
       border: 1px solid #8895b3;
     }
 
-    /* 左カラム：写真＆基本パラメータ */
     .left-col {
       display: flex;
       flex-direction: column;
@@ -268,7 +272,6 @@
       border-radius: 7px;
     }
 
-    /* パワプロ風ランク色 */
     .rank-S { color: #ff66cc; }
     .bg-S   { background: linear-gradient(90deg, #ff33aa, #ff99dd); }
     .rank-A { color: #ff4d88; }
@@ -286,7 +289,6 @@
     .rank-G { color: #9ea7b8; }
     .bg-G   { background: #9ea7b8; }
 
-    /* 右カラム：特殊能力エリア */
     .right-col {
       background: rgba(15, 20, 32, 0.92);
       border: 2px solid #4c5875;
@@ -350,318 +352,5 @@
       color: #fff;
     }
 
-    /* フッター（寸評） */
     .card-footer {
-      grid-column: 1 / 3;
-      background: rgba(10, 14, 22, 0.92);
-      border: 2px solid #4c5875;
-      border-radius: 12px;
-      padding: 12px 22px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      z-index: 1;
-    }
-
-    .comment-tag {
-      background: var(--antlers-red);
-      color: #fff;
-      font-weight: 900;
-      font-size: 14px;
-      padding: 4px 12px;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-
-    .comment-text {
-      font-size: 18px;
-      font-weight: 700;
-      color: #f0f4ff;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="controls" id="controls-bar">
-    <div class="control-group">
-      <label>GAS ウェブアプリURL（空欄ならサンプル動作）</label>
-      <input type="text" id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-    </div>
-    <button class="secondary" onclick="loadPlayers()">データ読込</button>
-
-    <div class="control-group">
-      <label>選手選択</label>
-      <select id="playerSelect" onchange="renderSelectedPlayer()"></select>
-    </div>
-
-    <div class="control-group">
-      <label>選手画像（任意・ローカル選択）</label>
-      <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)" />
-    </div>
-
-    <button class="download" onclick="downloadCardImage()">PNG画像を作成・保存</button>
-  </div>
-
-  <div class="preview-wrapper" id="preview-wrapper">
-    <div class="scale-container" id="scale-container">
-      <div id="card-canvas">
-        <!-- ヘッダー -->
-        <div class="card-header">
-          <div class="player-title">
-            <div class="uniform-num" id="view-number">40</div>
-            <div class="player-name" id="view-name">鈴木 優磨</div>
-          </div>
-          <div class="player-meta">
-            <div class="pos-badge" id="view-pos">FW</div>
-            <div class="sub-badge" id="view-subpos">サブ: ST / OMF</div>
-            <div class="sub-badge" id="view-age">30歳</div>
-          </div>
-        </div>
-
-        <!-- 左カラム -->
-        <div class="left-col">
-          <div class="photo-box" id="photo-box">
-            <div class="photo-placeholder">選手画像未設定<br>（上のボタンから選択可）</div>
-          </div>
-          <div class="stats-panel" id="stats-panel"></div>
-        </div>
-
-        <!-- 右カラム -->
-        <div class="right-col">
-          <div class="section-title">SPECIAL ABILITIES / 特殊能力</div>
-          <div class="specials-grid" id="specials-grid"></div>
-        </div>
-
-        <!-- フッター -->
-        <div class="card-footer">
-          <div class="comment-tag">SCOUT NOTE</div>
-          <div class="comment-text" id="view-comment">前線での圧倒的なポストプレーと勝負強さで攻撃を牽引する絶対的エース。</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const SAMPLE_PLAYERS = [
-      {
-        number: "40",
-        name: "鈴木 優磨",
-        pos: "FW",
-        subPos: "ST / OMF",
-        age: "30歳",
-        offense: 88,
-        defense: 58,
-        technique: 82,
-        speed: 75,
-        power: 86,
-        stamina: 85,
-        specials: "gold:大舞台,gold:ストライカー,blue:ポストプレー,blue:闘争心,blue:ヘッド,blue:PK職人,red:気性難",
-        comment: "前線での圧倒的なポストプレーと勝負強さで攻撃を牽引する絶対的エース。"
-      },
-      {
-        number: "1",
-        name: "早川 友基",
-        pos: "GK",
-        subPos: "-",
-        age: "27歳",
-        offense: 42,
-        defense: 87,
-        technique: 74,
-        speed: 72,
-        power: 80,
-        stamina: 84,
-        specials: "gold:守護神,blue:1対1キーパー,blue:ハイボール処理,blue:低弾道パント",
-        comment: "至近距離のシュートストップと安定したビルドアップで最終ラインを支える守護神。"
-      }
-    ];
-
-    let players = [...SAMPLE_PLAYERS];
-
-    // 画面サイズ（特に縦幅）に合わせてプレビューを確実に収める
-    function fitPreviewScale() {
-      const wrapper = document.getElementById("preview-wrapper");
-      const container = document.getElementById("scale-container");
-      const controls = document.getElementById("controls-bar");
-
-      const availW = window.innerWidth - 32;
-      const controlsH = controls ? controls.offsetHeight : 60;
-      const availH = Math.max(200, window.innerHeight - controlsH - 48);
-
-      const scaleW = availW / 1280;
-      const scaleH = availH / 720;
-      const scale = Math.min(1, scaleW, scaleH);
-
-      container.style.transform = `scale(${scale})`;
-      wrapper.style.height = `${720 * scale}px`;
-    }
-
-    function getRank(val) {
-      const n = Number(val) || 0;
-      if (n >= 90) return "S";
-      if (n >= 80) return "A";
-      if (n >= 70) return "B";
-      if (n >= 60) return "C";
-      if (n >= 50) return "D";
-      if (n >= 40) return "E";
-      if (n >= 20) return "F";
-      return "G";
-    }
-
-    async function loadPlayers() {
-      const url = document.getElementById("gasUrl").value.trim();
-      if (!url) {
-        players = [...SAMPLE_PLAYERS];
-        populateSelect();
-        renderSelectedPlayer();
-        return;
-      }
-
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          players = data;
-          localStorage.setItem("antlers_pawapuro_gas_url", url);
-          populateSelect();
-          renderSelectedPlayer();
-          alert(`${players.length}件の選手データを読み込みました！`);
-        } else {
-          alert("データが空でした。シートのヘッダー行を確認してください。");
-        }
-      } catch (err) {
-        console.error(err);
-        alert("データの読み込みに失敗しました。GASのデプロイ設定（全員アクセス可）を確認してください。");
-      }
-    }
-
-    function populateSelect() {
-      const select = document.getElementById("playerSelect");
-      select.innerHTML = "";
-      players.forEach((p, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = `#${p.number} ${p.name} (${p.pos})`;
-        select.appendChild(opt);
-      });
-    }
-
-    function renderSelectedPlayer() {
-      const idx = document.getElementById("playerSelect").value || 0;
-      const p = players[idx];
-      if (!p) return;
-
-      document.getElementById("view-number").textContent = p.number ?? "";
-      document.getElementById("view-name").textContent = p.name ?? "";
-      document.getElementById("view-pos").textContent = p.pos ?? "";
-      document.getElementById("view-subpos").textContent = `サブ: ${p.subPos || "-"}`;
-      document.getElementById("view-age").textContent = p.age ?? "";
-      document.getElementById("view-comment").textContent = p.comment ?? "";
-
-      const statDefs = [
-        { label: "オフェンス", key: "offense" },
-        { label: "ディフェンス", key: "defense" },
-        { label: "テクニック", key: "technique" },
-        { label: "スピード", key: "speed" },
-        { label: "パワー", key: "power" },
-        { label: "スタミナ", key: "stamina" }
-      ];
-
-      const statsPanel = document.getElementById("stats-panel");
-      statsPanel.innerHTML = "";
-      statDefs.forEach(st => {
-        const val = Math.max(0, Math.min(100, Number(p[st.key]) || 0));
-        const rank = getRank(val);
-        statsPanel.innerHTML += `
-          <div class="stat-row">
-            <div class="stat-label">${st.label}</div>
-            <div class="stat-rank rank-${rank}">${rank}</div>
-            <div class="stat-val">${val}</div>
-            <div class="stat-bar-bg">
-              <div class="stat-bar-fill bg-${rank}" style="width: ${val}%;"></div>
-            </div>
-          </div>
-        `;
-      });
-
-      const grid = document.getElementById("specials-grid");
-      grid.innerHTML = "";
-      const rawSpecs = String(p.specials || "").split(",").map(s => s.trim()).filter(Boolean);
-
-      const typeMap = {
-        gold: "gold", "金": "gold",
-        blue: "blue", "青": "blue",
-        red: "red",   "赤": "red",
-        green: "green", "緑": "green"
-      };
-
-      rawSpecs.forEach(item => {
-        let type = "blue";
-        let label = item;
-        const sep = item.includes("：") ? "：" : (item.includes(":") ? ":" : null);
-        if (sep) {
-          const [t, l] = item.split(sep);
-          type = typeMap[t.trim().toLowerCase()] || "blue";
-          label = l.trim();
-        }
-        const chip = document.createElement("div");
-        chip.className = `spec-chip spec-${type}`;
-        chip.textContent = label;
-        grid.appendChild(chip);
-      });
-
-      fitPreviewScale();
-    }
-
-    function handlePhotoUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const box = document.getElementById("photo-box");
-        box.innerHTML = `<img src="${ev.target.result}" alt="player" />`;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // PNG画像出力（一瞬だけ原寸に戻して高精細キャプチャ）
-    async function downloadCardImage() {
-      const container = document.getElementById("scale-container");
-      const target = document.getElementById("card-canvas");
-      const name = document.getElementById("view-name").textContent.replace(/\s+/g, "_");
-      const num = document.getElementById("view-number").textContent;
-
-      const prevTransform = container.style.transform;
-      container.style.transform = "scale(1)";
-
-      try {
-        await document.fonts.ready;
-        const canvas = await html2canvas(target, {
-          scale: 2,
-          backgroundColor: null,
-          useCORS: true
-        });
-
-        const link = document.createElement("a");
-        link.download = `antlers_${num}_${name}.png`;
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-      } finally {
-        container.style.transform = prevTransform;
-      }
-    }
-
-    window.addEventListener("resize", fitPreviewScale);
-    window.addEventListener("DOMContentLoaded", () => {
-      fitPreviewScale();
-      const savedUrl = localStorage.getItem("antlers_pawapuro_gas_url");
-      if (savedUrl) {
-        document.getElementById("gasUrl").value = savedUrl;
-        loadPlayers();
-      } else {
-        populateSelect();
-        renderSelectedPlayer();
-      }
-    });
-  </script>
-</body>
-</html>
+      grid-column: 1 /
