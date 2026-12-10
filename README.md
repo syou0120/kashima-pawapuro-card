@@ -1,0 +1,1 @@
+# kashima-pawapuro-card
